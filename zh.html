@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101211">
+<title>Play on Sound 使用指南</title>
+<meta name="description" content="用真实的界面截图和操作视频，通俗易懂地介绍 Play on Sound 各项功能的使用指南。">
+<style>
+:root {
+  --bg: #101211; --panel: #181b19; --panel-2: #212522; --edge: #343a36;
+  --ink: #eef0ed; --muted: #9aa39d; --accent: #f2a007; --accent-ink: #1d1400;
+  --good: #b8e07a;
+  --sans: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.75; -webkit-text-size-adjust: 100%; }
+a { color: var(--accent); }
+img, video { display: block; max-width: 100%; }
+.wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
+
+/* top bar */
+.bar { position: sticky; top: 0; z-index: 10; background: rgba(16, 18, 17, 0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--edge); }
+.bar .wrap { display: flex; align-items: center; gap: 12px; height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex: 0 0 auto; }
+.brand svg { width: 30px; height: 30px; }
+.brand b { font-size: 14px; letter-spacing: 0.06em; }
+.toc { flex: 1 1 auto; min-width: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 0 2px; }
+.toc::-webkit-scrollbar { display: none; }
+.toc a { flex: 0 0 auto; text-decoration: none; color: var(--muted); font-size: 13px; padding: 5px 11px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
+.toc a[aria-current="true"] { color: var(--accent-ink); background: var(--accent); }
+.openapp { flex: 0 0 auto; text-decoration: none; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13px; padding: 7px 14px; border-radius: 999px; }
+
+/* hero */
+.hero { display: grid; gap: 28px; padding: 44px 0 28px; align-items: center; }
+.hero h1 { margin: 0 0 12px; font-size: clamp(30px, 6vw, 46px); line-height: 1.15; letter-spacing: 0.01em; }
+.hero h1 span { background: linear-gradient(100deg, #ffe0a0, #f2a007 75%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.hero p { margin: 0 0 18px; color: var(--muted); font-size: 17px; max-width: 34em; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; text-decoration: none; padding: 11px 20px; border-radius: 12px; font-weight: 700; border: 1px solid var(--edge); color: var(--ink); background: var(--panel-2); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.facts { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.facts li { background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; padding: 12px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.facts b { display: block; color: var(--ink); font-size: 20px; font-family: var(--mono); }
+
+/* phone frame */
+.hero > div { min-width: 0; }
+.phone { width: 390px; max-width: 100%; overflow-x: auto; margin: 0 auto; background: none; border: 0; padding: 0; box-shadow: none; border-radius: 0; }
+.phone > img { display: block; width: 390px; max-width: none; height: auto; margin: 0 auto; border-radius: 0; background: #111; outline: 1px solid var(--edge); outline-offset: -1px; }
+.phone > video { width: 100%; height: auto; border-radius: 0; background: #111; outline: 1px solid var(--edge); outline-offset: -1px; }
+.phone.wide { width: 100%; max-width: 844px; overflow: visible; }
+.phone.wide > img { width: 100%; max-width: 844px; }
+.sc { display: none; }
+.vnote { max-width: 470px; margin: 8px auto 0; font-size: 12.5px; color: var(--muted); text-align: center; }
+.phone.vp { width: 100%; max-width: 470px; overflow: visible; }
+.phone.vp > video { aspect-ratio: 776 / 1688; display: block; }
+.cap { margin: 10px auto 0; max-width: 390px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.5; }
+.phone.wide + .cap { max-width: 844px; }
+
+/* sections */
+.sec { display: grid; gap: 26px; padding: 54px 0; border-top: 1px solid var(--edge); }
+.sec > div { min-width: 0; }
+.tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.sec .num { display: inline-block; font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; color: var(--accent); margin-bottom: 6px; }
+.sec h2 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 32px); line-height: 1.3; }
+.sec h3 { margin: 24px 0 6px; font-size: 17px; }
+.sec p { margin: 0 0 12px; }
+.sec .lead { color: var(--muted); font-size: 17px; }
+.steps { counter-reset: s; list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 10px; }
+.steps li { counter-increment: s; position: relative; padding: 12px 14px 12px 52px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; }
+.steps li::before { content: counter(s); position: absolute; left: 14px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 700 14px/26px var(--mono); text-align: center; }
+.tip, .warn { margin: 16px 0; padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.65; border: 1px solid; }
+.tip { background: rgba(184, 224, 122, 0.08); border-color: rgba(184, 224, 122, 0.35); }
+.tip::before { content: "提示　"; color: var(--good); font-weight: 700; }
+.warn { background: rgba(242, 160, 7, 0.08); border-color: rgba(242, 160, 7, 0.4); }
+.warn::before { content: "注意　"; color: var(--accent); font-weight: 700; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--edge); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; }
+td:first-child { white-space: nowrap; font-weight: 700; }
+kbd { font-family: var(--mono); font-size: 12px; background: var(--panel-2); border: 1px solid var(--edge); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; }
+.legend { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 8px; }
+.legend li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; }
+.legend i { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 700 13px/24px var(--mono); text-align: center; font-style: normal; }
+.cols { display: flex; flex-wrap: wrap; gap: 26px 22px; justify-content: center; }
+.cols figure { margin: 0; flex: 0 1 390px; min-width: 0; }
+details { background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; margin: 10px 0; padding: 0 14px; }
+summary { cursor: pointer; padding: 13px 0; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "＋"; color: var(--accent); }
+details[open] summary::after { content: "－"; }
+details p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 13px; text-align: center; }
+
+@media (min-width: 860px) {
+  .hero { grid-template-columns: 1fr 390px; padding: 70px 0 44px; }
+  .sec { grid-template-columns: minmax(0, 1fr) 410px; gap: 48px; }
+  .sec.flip { grid-template-columns: 410px minmax(0, 1fr); }
+  .sec.flip .media { order: -1; }
+  .media { align-self: start; }
+  .sec.vid { grid-template-columns: minmax(0, 1fr) 470px; }
+  .sec.vid.flip { grid-template-columns: 470px minmax(0, 1fr); }
+  .sec.full { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .phone:not(.vp):not(.wide) { width: calc(100% + 32px); max-width: none; margin-left: -16px; margin-right: -16px; }
+  .sc { display: inline; }
+  .brand b { display: none; }
+  .facts { grid-template-columns: 1fr; }
+  .facts li { display: flex; align-items: baseline; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* language switch */
+.langsel { flex: 0 0 auto; background: var(--panel-2); color: var(--ink); border: 1px solid var(--edge); border-radius: 999px; padding: 6px 10px; font: inherit; font-size: 13px; }
+
+/* i18n: allow long words to wrap */
+li, td, th, p, h1, h2, h3, figcaption, .cap { overflow-wrap: anywhere; }
+table { table-layout: fixed; width: 100%; }
+</style>
+</head>
+<body>
+<div id="pagelang" data-lang="zh" hidden></div>
+<script>
+(function () {
+  try {
+    var L = ((document.getElementById('pagelang') || { dataset: {} }).dataset.lang || 'ja');
+    var saved = localStorage.getItem('guide-lang');
+    var n = String((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
+    var want = /^(ja|en|zh|ko)$/.test(saved || '') ? saved : /^ja/.test(n) ? 'ja' : /^zh/.test(n) ? 'zh' : /^ko/.test(n) ? 'ko' : 'en';
+    if (want !== L) location.replace(want === 'ja' ? 'index.html' : want + '.html');
+  } catch (e) { /* ignore */ }
+})();
+</script>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="回到页面顶部">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c322e"/><stop offset="1" stop-color="#111412"/></linearGradient><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd37a"/><stop offset="1" stop-color="#f2a007"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#gT)" stroke="#3a403c" stroke-width="1.5"/><path d="M12 14.5v19a1.5 1.5 0 0 0 2.3 1.3l15-9.5a1.5 1.5 0 0 0 0-2.6l-15-9.5A1.5 1.5 0 0 0 12 14.5z" fill="url(#gA)"/><path d="M33.5 18a9 9 0 0 1 0 12" fill="none" stroke="#f2a007" stroke-width="2.6" stroke-linecap="round"/><path d="M38 12.5a16 16 0 0 1 0 23" fill="none" stroke="#f2a007" stroke-opacity="0.5" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <b>GUIDE</b>
+    </a>
+    <nav class="toc" id="toc" aria-label="目录">
+      <a href="#start">认识界面</a>
+      <a href="#assign">导入声音</a>
+      <a href="#play">播放</a>
+      <a href="#modes">播放方式</a>
+      <a href="#mixer">音量·淡入淡出</a>
+      <a href="#lock">锁定</a>
+      <a href="#pad">音板设置</a>
+      <a href="#spotify">Spotify</a>
+      <a href="#project">项目</a>
+      <a href="#prefs">显示·设置</a>
+      <a href="#admin">管理员模式</a>
+      <a href="#mobile">iPhone·离线</a>
+      <a href="#keys">键盘操作</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <select class="langsel" id="langsel" aria-label="Language / 言語">
+      <option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option><option value="ko">한국어</option>
+    </select>
+    <a class="openapp appLink" href="https://claude.ai/artifact/2AewRccbhyU58P1rbtovsU">打开应用</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+
+  <section class="hero">
+    <div>
+      <h1><span>Play on Sound</span><br>使用指南</h1>
+      <p>这是一款可用于演出和活动现场放音的浏览器采样器。只要点按音板，音乐和音效都能立刻播放。本指南配有真实的界面截图和操作视频，一看就懂。</p>
+      <div class="cta">
+        <a class="btn primary appLink" href="https://claude.ai/artifact/2AewRccbhyU58P1rbtovsU">打开应用</a>
+        <a class="btn" href="#assign">先来导入声音</a>
+      </div>
+      <ul class="facts">
+        <li><b>120</b>个音板（音乐60·音效60）</li>
+        <li><b>4</b>种播放方式</li>
+        <li><b>0元</b>无需安装·支持离线</li>
+      </ul>
+    </div>
+    <div>
+      <div class="phone"><img src="img-zh/home.webp" width="780" height="1688" alt="Play on Sound 的主界面，排列着音乐和音效的音板" loading="eager"></div>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section class="sec full" id="start">
+    <div>
+      <span class="num">01</span>
+      <h2>认识界面</h2>
+      <p class="lead">打开应用后，从上到下依次是“操作按钮”“调音台”“音乐音板”和“音效音板”。</p>
+      <ol class="legend">
+        <li><i>1</i><span><b>顶栏</b>　左边是项目名称，右边是“编辑”和“菜单”按钮。</span></li>
+        <li><i>2</i><span><b>显示窗（绿色边框）</b>　显示当前点按的音板的名称、文件名和播放方式。</span></li>
+        <li><i>3</i><span><b>调音台</b>　用来调节主音量、音乐音量、音效音量以及淡入淡出时间。</span></li>
+        <li><i>4</i><span><b>MUSIC（音乐）</b>　用来放背景音乐和歌曲。共有5个音组 × 12个音板。</span></li>
+        <li><i>5</i><span><b>SOUND EFFECTS（音效）</b>　用来放掌声、蜂鸣声等短音。同样是5个音组 × 12个音板。</span></li>
+      </ol>
+      <div class="tip">“音组”就像音板的分页。切换 BANK 1〜5，就会显示另外12个音板。总共可以放置音乐60个、音效60个。</div>
+      <h3>横屏也能用</h3>
+      <p>把手机横过来，音板会横向铺得更宽。放在舞台桌面上使用时很方便。</p>
+      <h3>横屏示例</h3>
+      <div class="phone wide"><img src="img-zh/landscape.webp" width="1688" height="780" alt="横屏界面，音板排成6列" loading="lazy"></div>
+      <p class="cap">横屏时，音板排成6列。</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="sec vid" id="assign">
+    <div>
+      <span class="num">02</span>
+      <h2>给音板导入声音</h2>
+      <p class="lead">刚开始时，所有音板都是空的。先开启“编辑”，再把声音文件一个一个放进去。</p>
+      <ol class="steps">
+        <li>点按右上角的<b>“编辑”</b>将其开启。音板周围会出现虚线。</li>
+        <li><b>点按</b>想放入声音的<b>音板</b>，设置窗口就会打开。</li>
+        <li>点按<b>“选择文件”</b>，选择手机或电脑里的音频文件。</li>
+        <li>给它起一个<b>显示名称</b>（例如：开场）。这是显示在音板上的名字。</li>
+        <li>选一个喜欢的<b>颜色</b>。正式演出时更容易分辨。</li>
+        <li>点按<b>“确定”</b>。再点一次“编辑”将其关闭，就可以演奏了。</li>
+      </ol>
+      <div class="tip">在电脑上，也可以把文件<b>直接拖放到音板上</b>来导入。</div>
+      <div class="warn">每个文件最大25MB。如果歌曲太长放不进去，请先用音频编辑软件剪短。过长的音频会占用手机大量内存。</div>
+      <p><b>想移除时：</b>在音板的设置窗口里点按“移除音频·链接”。名称、颜色和各项设置也会恢复到初始状态。</p>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/assign.mp4" poster="video/assign.webp" muted loop playsinline controls preload="metadata" aria-label="给音板导入声音的操作视频"></video></div>
+      <p class="vnote">🔊 视频默认静音播放。想听声音，请点按视频右下角的喇叭图标。</p>
+      <p class="cap">编辑 → 点按音板 → 选择文件 → 名称 → 颜色 → 确定</p>
+    </div>
+  </section>
+
+  <section class="sec full">
+    <div>
+      <h3 style="margin-top:0">设置窗口（点按音板时）</h3>
+      <div class="phone"><img src="img-zh/dialog.webp" width="780" height="1688" alt="音板的设置窗口" loading="lazy"></div>
+      <p class="cap">文件、显示名称、Spotify、播放方式、循环、颜色、音量等，都在这个窗口里设置。</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="sec flip vid" id="play">
+    <div>
+      <span class="num">03</span>
+      <h2>播放与停止</h2>
+      <p class="lead">在“编辑”关闭的状态下，只要点按音板就会播放。</p>
+      <ul>
+        <li>正在播放的音板，会有<b>白色边框</b>和<b>进度条</b>。</li>
+        <li>音组标题上出现<b>红点</b>，表示该音组里有音板正在播放。即使正在查看其他音组，也能知道哪里在响。</li>
+        <li>“切换”方式的音板，再点按一次就会停止。</li>
+      </ul>
+      <h3>停止按钮</h3>
+      <table>
+        <tr><th>按钮</th><th>作用</th></tr>
+        <tr><td>全部停止</td><td>停止所有正在播放的声音。</td></tr>
+        <tr><td>停止音乐</td><td>只停止音乐音板。</td></tr>
+        <tr><td>停止音效</td><td>只停止音效音板。</td></tr>
+        <tr><td>淡出停止</td><td>一边慢慢降低音量，一边全部停止。</td></tr>
+        <tr><td>声音 开 / 关</td><td>每按一次，就在“发出整体声音”和“静音”之间切换。</td></tr>
+      </table>
+      <div class="tip">每个音板的播放方式都可以单独设置。请看下一节“播放方式”。</div>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/play.mp4" poster="video/play.webp" muted loop playsinline controls preload="metadata" aria-label="播放音板的操作视频"></video></div>
+      <p class="vnote">🔊 视频默认静音播放。想听声音，请点按视频右下角的喇叭图标。</p>
+      <p class="cap">播放背景音乐，并用交叉淡化切到下一首。音效也可以叠加播放。</p>
+    </div>
+  </section>
+
+  <section class="sec full">
+    <div>
+      <h3 style="margin-top:0">播放时的界面</h3>
+      <div class="phone"><img src="img-zh/playing.webp" width="780" height="1688" alt="音板正在播放的界面，出现白色边框和进度条" loading="lazy"></div>
+      <p class="cap">正在播放的音板会被白色边框围住，下方出现进度条。</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="sec" id="modes">
+    <div>
+      <span class="num">04</span>
+      <h2>4种播放方式</h2>
+      <p class="lead">每个音板都可以选择“怎样播放”。在音板设置窗口的“播放方式”里更改。</p>
+      <table>
+        <tr><th>播放方式</th><th>效果</th><th>适合的用法</th></tr>
+        <tr><td>不限（叠加播放）</td><td>每点按一次，就叠加播放一次。</td><td>掌声、欢呼声、短音效</td></tr>
+        <tr><td>鼓点</td><td>每点按一次，就停止前面的声音，并从头重新播放。</td><td>鼓、节奏、需要连续点按的声音</td></tr>
+        <tr><td>切换</td><td>点按播放，再点按一次停止。</td><td>背景音乐、歌曲</td></tr>
+        <tr><td>按住播放</td><td>手指按住时才播放，松开就停止。</td><td>蜂鸣声、警报声</td></tr>
+      </table>
+      <h3>循环（重复播放）</h3>
+      <p>勾选“循环”后，播放到结尾会回到开头，重复播放。很适合背景音乐。</p>
+      <div class="tip">默认设置是：音乐音板为“切换”，音效音板为“不限（叠加播放）”。</div>
+    </div>
+    <div class="media">
+      <div class="phone"><img src="img-zh/dialog.webp" width="780" height="1688" alt="包含播放方式选择栏的设置窗口" loading="lazy"></div>
+      <p class="cap">“播放方式”和“循环”都在这个窗口里。</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="sec flip" id="mixer">
+    <div>
+      <span class="num">05</span>
+      <h2>音量与淡入淡出</h2>
+      <p class="lead">用屏幕上方的调音台，调节整体的声音。</p>
+      <table>
+        <tr><th>项目</th><th>作用</th></tr>
+        <tr><td>主音量</td><td>整体音量。默认值是100%。</td></tr>
+        <tr><td>音乐音量</td><td>只调节音乐音板的音量。</td></tr>
+        <tr><td>音效音量</td><td>只调节音效音板的音量。</td></tr>
+        <tr><td>淡入淡出时间</td><td>停止或切换时，声音慢慢变化的时长（秒）。</td></tr>
+        <tr><td>交叉淡化</td><td>开启后，播放下一首歌时，前一首会渐渐淡出并与之重叠。</td></tr>
+      </table>
+      <h3>交叉淡化的用法</h3>
+      <ol class="steps">
+        <li>点按“MUSIC”里的<b>交叉淡化</b>按钮将其开启。</li>
+        <li>把<b>淡入淡出时间</b>设为2秒左右。</li>
+        <li>在有歌曲正在播放时，点按另一首歌的音板。</li>
+      </ol>
+      <h3>整体均衡器（带开关）</h3>
+      <p>可以调节整个应用的音质（低音、高音等）。为了方便不需要它的人，这里设有<b>开/关开关</b>。关闭时，声音不会有任何变化。</p>
+      <ol class="steps">
+        <li>打开菜单里的<b>“均衡器”</b>。</li>
+        <li>把最上面的开关设为<b>开</b>。</li>
+        <li>用手指滑动竖条来调整。63Hz·125Hz·250Hz·500Hz·1kHz·2kHz·4kHz·8kHz·16kHz共<b>9个频段</b>，每个都可以在−10〜+10 dB之间调节。</li>
+        <li>拿不准时，就点按<b>预设</b>（均衡·低音增强·柔和·动感·清晰·高音增强）。自己拖动竖条后，会变为“自定义”。</li>
+        <li>下方的3个开关，可分别开启或关闭<b>UHQ升频器</b>（让高音更清晰）、<b>音乐厅</b>（像在音乐厅里的混响）和<b>立体声场</b>（把声音向左右扩展。这是类似 Dolby Atmos 的声场效果，并非真正的 Dolby 处理）。</li>
+        <li>满意的设置，可以输入名称后点按<b>“保存当前设置”</b>，存入<b>我的预设</b>（最多12个）。竖条高度和3个开关会一起保存，点按即可调用。“删除”需要连续点按两次才会删除。</li>
+      </ol>
+      <div class="tip">这个均衡器作用于所有音乐和音效。如果只想调节某一个音板的音质，请在音板设置的“均衡器”（低频·中频·高频）中调整。设置会保存在这个浏览器里。</div>
+      <div class="tip">手机整体的音量，请用机身的音量键调节。网页无法读取或更改手机的音量，所以建议主音量保持100%，用机身音量来调整。</div>
+    </div>
+    <div class="media">
+      <div class="phone"><img src="img-zh/home.webp" width="780" height="1688" alt="主界面，上方是调音台" loading="lazy"></div>
+      <p class="cap">屏幕上方就是调音台。</p>
+      <div class="cols" style="margin-top:26px"><figure><div class="phone"><img src="img-zh/menu-eq.webp" width="780" height="1688" alt="均衡器界面。有开/关开关、9根竖条和预设" loading="lazy"></div><p class="cap">菜单 → 均衡器</p></figure><figure><div class="phone"><img src="img-zh/menu-eq2.webp" width="780" height="1688" alt="3个音效开关和我的预设" loading="lazy"></div><p class="cap">开关和我的预设</p></figure></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="sec vid" id="lock">
+    <div>
+      <span class="num">06</span>
+      <h2>音量·淡入淡出的锁定</h2>
+      <p class="lead">这个功能可以防止在演出中不小心碰到滑块，导致音量改变。</p>
+      <ul>
+        <li>点按每个滑块右边的<b>锁形按钮</b>，该滑块就会被固定。再点按一次即可解除。</li>
+        <li>用<b>全部锁定</b>按钮，可以一次锁定全部4个滑块。再点按一次，就全部解锁。</li>
+        <li><b>锁定主音量后</b>，除淡入淡出时间以外的滑块（音乐·音效的音量）也无法操作了。</li>
+      </ul>
+      <div class="tip">即使锁定，音板也照样能播放。“全部停止”和“声音 开 / 关”也和平时一样可以使用。</div>
+      <p>锁定状态会按项目分别保存。</p>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/lock.mp4" poster="video/lock.webp" muted loop playsinline controls preload="metadata" aria-label="锁定滑块的操作视频"></video></div>
+      <p class="vnote">🔊 视频默认静音播放。想听声音，请点按视频右下角的喇叭图标。</p>
+      <p class="cap">锁定主音量后，音量滑块就无法移动了。</p>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="sec flip" id="pad">
+    <div>
+      <span class="num">07</span>
+      <h2>每个音板的详细设置</h2>
+      <p class="lead">在音板设置窗口里，可以逐个调整声音的播放效果。</p>
+      <table>
+        <tr><th>项目</th><th>作用</th></tr>
+        <tr><td>最大音量</td><td>这个音板的音量。如果比其他声音大得多，就把它调低。</td></tr>
+        <tr><td>声像</td><td>左右声道的分配。居中为标准。</td></tr>
+        <tr><td>播放位置</td><td>想从声音的中途开始时，设置开始位置（秒）。</td></tr>
+        <tr><td>淡入</td><td>开始播放时，声音逐渐变大的时长。</td></tr>
+        <tr><td>淡出</td><td>停止时，声音逐渐变小的时长。</td></tr>
+        <tr><td>均衡器</td><td>用低频·中频·高频3段来调整音色（在±的范围内调节）。</td></tr>
+      </table>
+      <h3>窗口下方的按钮</h3>
+      <table>
+        <tr><td>试听</td><td>在确定之前，用当前设置播放来确认效果。</td></tr>
+        <tr><td>复制／粘贴</td><td>把设置复制到别的音板。需要做很多个相同设置时很方便。</td></tr>
+        <tr><td>重置设置</td><td>把音量、淡入淡出等恢复为默认设置。声音、名称和颜色会保留。</td></tr>
+        <tr><td>移除音频·链接</td><td>清空音板。名称、颜色和各项设置也会恢复到初始状态。</td></tr>
+      </table>
+      <div class="tip">一开启“编辑”，正在播放的声音就会自动停止。设置过程中，声音不会一直响着。</div>
+    </div>
+    <div class="media">
+      <div class="phone"><img src="img-zh/dialog-eq.webp" width="780" height="1688" alt="展开了均衡器的设置窗口" loading="lazy"></div>
+      <p class="cap">展开“均衡器”后，会出现低频·中频·高频的滑块。</p>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="sec" id="spotify">
+    <div>
+      <span class="num">08</span>
+      <h2>Spotify 音板</h2>
+      <p class="lead">粘贴 Spotify 的链接，就能创建用来打开歌曲、专辑或歌单的音板。</p>
+      <ol class="steps">
+        <li>在 Spotify 应用里，对歌曲或歌单执行<b>“分享”→“复制链接”</b>。</li>
+        <li>开启“编辑”，点按音板。</li>
+        <li>把复制的链接粘贴到<b>Spotify</b>栏里。</li>
+        <li>设置名称和颜色，点按“确定”。</li>
+      </ol>
+      <p>音板上会出现<b>SPOTIFY</b>标记。点按后，会打开 Spotify 应用（或网页版）。</p>
+      <div class="warn">Spotify 的声音由 Spotify 那边播放。在这个应用里无法对它添加淡入淡出、均衡器、循环等效果（这是 Spotify 的机制所限，无法实现）。</div>
+    </div>
+    <div class="media">
+      <div class="cols">
+        <figure><div class="phone"><img src="img-zh/dialog-spotify.webp" width="780" height="1688" alt="填入了 Spotify 链接的设置窗口" loading="lazy"></div><p class="cap">粘贴链接</p></figure>
+        <figure><div class="phone"><img src="img-zh/spotify-pad.webp" width="780" height="1688" alt="带有 SPOTIFY 标记的音板" loading="lazy"></div><p class="cap">出现标记</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="sec flip vid" id="project">
+    <div>
+      <span class="num">09</span>
+      <h2>项目的保存与管理</h2>
+      <p class="lead">可以把音板的内容作为一个整体（项目）保存，想存多少个都行。按演出、按活动分开保存会很方便。</p>
+      <p>每次更改都会<b>自动保存</b>。就算忘了点保存按钮也没关系。</p>
+      <p>从右上角的<b>“菜单”</b>，可以进行以下操作。</p>
+      <table>
+        <tr><th>菜单</th><th>作用</th></tr>
+        <tr><td>新建</td><td>创建一个空项目并切换过去。</td></tr>
+        <tr><td>打开</td><td>从已保存的项目列表中选择并打开。</td></tr>
+        <tr><td>覆盖保存</td><td>立即保存当前状态。</td></tr>
+        <tr><td>另存为</td><td>连同声音一起复制，并以另一个名称保存。</td></tr>
+        <tr><td>重命名项目</td><td>更改当前项目的名称。音板设置和音频保持不变。</td></tr>
+        <tr><td>删除</td><td>删除所选的项目。无法恢复。</td></tr>
+        <tr><td>导出到文件</td><td>把项目连同声音一起做成一个文件。用于备份，或转移到其他设备。文件名为“项目名称-play on sound”。</td></tr>
+        <tr><td>从文件导入</td><td>把导出的文件作为新项目打开。</td></tr>
+      </table>
+      <div class="tip">数据保存在你所用的浏览器里。更换设备或清除浏览器数据之前，请先用“导出到文件”保存。</div>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/project.mp4" poster="video/project.webp" muted loop playsinline controls preload="metadata" aria-label="保存并切换项目的操作视频"></video></div>
+      <p class="vnote">🔊 视频默认静音播放。想听声音，请点按视频右下角的喇叭图标。</p>
+      <p class="cap">另存为 → 新建 → 用“打开”来切换</p>
+    </div>
+  </section>
+
+  <section class="sec full">
+    <div>
+      <h3 style="margin-top:0">菜单界面</h3>
+      <div class="cols">
+        <figure><div class="phone"><img src="img-zh/menu.webp" width="780" height="1688" alt="菜单列表" loading="lazy"></div><p class="cap">菜单</p></figure>
+        <figure><div class="phone"><img src="img-zh/menu-open.webp" width="780" height="1688" alt="项目列表" loading="lazy"></div><p class="cap">打开</p></figure>
+        <figure><div class="phone"><img src="img-zh/menu-saveas.webp" width="780" height="1688" alt="另存为界面" loading="lazy"></div><p class="cap">另存为</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="sec" id="prefs">
+    <div>
+      <span class="num">10</span>
+      <h2>显示与设置、锁定</h2>
+      <h3>显示</h3>
+      <ul>
+        <li><b>按键显示</b>：选择是否在音板上显示键盘的按键名。“自动”表示只在有键盘的环境中显示。</li>
+        <li><b>进度条</b>：选择是否显示音板下方的播放位置条。</li>
+        <li><b>音板高度</b>：从“低·标准·高”中选择音板的纵向大小。</li>
+      </ul>
+      <h3>设置</h3>
+      <ul>
+        <li><b>Language / 言語</b>：从日本語·English·简体中文·한국어中选择应用的显示语言。可以点按屏幕顶部“编辑”和“菜单”之间的<b>🌐按钮</b>，或菜单最上方的<b>“Language / 言語”</b>来切换。默认值会根据设备或浏览器的语言自动决定。切换后应用会重新加载，已保存的项目不会丢失。</li>
+        <li><b>同时发声数</b>：可以同时播放的声音数量。在较旧的设备上声音断断续续时，请把数值调小。</li>
+        <li><b>静音开关开启时也发声</b>：即使 iPhone 的静音开关处于开启状态，也能发出声音。</li>
+        <li><b>保持屏幕常亮</b>：防止演奏时屏幕熄灭。</li>
+        <li><b>清除所有数据</b>：删除所有项目和音频。无法恢复。</li>
+      </ul>
+      <h3>管理员模式（编辑锁定）</h3>
+      <p>可以用 PIN 锁定编辑。我们还准备了几种忘记 PIN 时的解锁方法。详情请看<a href="#admin">下一节“管理员模式”</a>。</p>
+    </div>
+    <div class="media">
+      <div class="cols">
+        <figure><div class="phone"><img src="img-zh/menu-display.webp" width="780" height="1688" alt="显示设置界面" loading="lazy"></div><p class="cap">显示</p></figure>
+        <figure><div class="phone"><img src="img-zh/menu-settings.webp" width="780" height="1688" alt="设置界面" loading="lazy"></div><p class="cap">设置</p></figure>
+      </div>
+      <div class="cols" style="margin-top:26px"><figure><div class="phone"><img src="img-zh/menu-admin.webp" width="780" height="1688" alt="管理员模式的设置界面" loading="lazy"></div><p class="cap">管理员模式（初始设置）</p></figure></div>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="sec" id="admin">
+    <div>
+      <span class="num">11</span>
+      <h2>管理员模式与忘记 PIN 时</h2>
+      <p class="lead">设置好 PIN 后，就可以锁定编辑等操作。当你想把舞台操作交给别人，或想防止演出中误操作时，可以用它。</p>
+      <h3>启用锁定</h3>
+      <ol class="steps">
+        <li>打开菜单里的<b>“管理员模式”</b>。</li>
+        <li>输入4〜8位的<b>PIN</b>。为了确认，请再输入一次相同的内容。</li>
+        <li>在<b>“忘记 PIN 时的补救方式（可选）”</b>里，设置你需要的方式（可选）。界面较长，请向下滚动。</li>
+        <li>点按<b>“启用锁定”</b>。</li>
+        <li>界面上会显示<b>恢复码</b>。请务必抄写下来，然后点按“已记下”。</li>
+        <li>点按菜单里的<b>“立即锁定”</b>，就会锁定。</li>
+      </ol>
+      <p><b>锁定期间不能做的事：</b>编辑、Spotify 搜索、新建、另存为、重命名项目、删除、从文件导入。<br><b>锁定期间仍可做的事：</b>演奏、音量操作、打开项目、导出到文件。</p>
+      <h3>解锁</h3>
+      <p>在菜单的“管理员模式”里输入 PIN，然后点按“解锁”。</p>
+      <h3>忘记 PIN 时</h3>
+      <p>在锁定状态下的“管理员模式”界面，点按<b>“忘记 PIN 时”</b>。你设置过的方式会列出来，任选其中一种即可解锁。项目不会丢失。</p>
+      <div class="tscroll"><table>
+        <tr><th>方式</th><th>做法</th><th>注意</th></tr>
+        <tr><td>密保问题</td><td>事先选择一个问题（或自己写一个）并设定答案。回答正确就会解锁。不区分平假名·片假名、大小写和空格的差异。</td><td>错误5次后，10分钟内无法作答</td></tr>
+        <tr><td>密码</td><td>设定一个4〜32个字符的密码。设置时为了确认，需要输入两次。</td><td>错误5次后，10分钟内无法作答</td></tr>
+        <tr><td>图案</td><td>在3×3的点阵上，滑过4个以上的点来设定。为了确认，需要输入两次。用手指滑动或依次点按都可以。</td><td>错误5次后，10分钟内无法作答</td></tr>
+        <tr><td>生物识别</td><td>通过设备的指纹·面部识别（或屏幕锁定）验证本人身份来解锁。</td><td>需要以 HTTPS 打开的页面和受支持的设备。只能在注册时所用的设备和浏览器上使用。在 claude.ai 上的应用中无法使用</td></tr>
+        <tr><td>恢复码</td><td>设置 PIN 时只会显示一次的“XXXXX-XXXXX”格式的代码。输入后即可解锁。</td><td>请抄写在纸上等。无法再次显示，但在已解锁的状态下可以重新生成</td></tr>
+        <tr><td>等待24小时</td><td>所有方式都无法使用时的最后手段。点按“申请解锁”，24小时后即可解锁。</td><td>申请期间如果想起了 PIN 并输入，申请会自动撤销</td></tr>
+      </table></div>
+      <p>解锁之后，如有需要，请设置新的 PIN。</p>
+      <h3>事后设置·更改补救方式</h3>
+      <p>在已解锁的状态下，打开菜单里的“管理员模式”。可以对“密保问题”“密码”“图案”“生物识别”“重新生成恢复码”进行设置、更改和删除。</p>
+      <div class="warn">这个管理员模式只是一个在浏览器内运行的简易锁。它用来防止误操作，并不能强力防范他人。PIN 请避开生日等容易被猜到的号码，密保问题的答案也请选择他人不知道的内容。</div>
+    </div>
+    <div class="media">
+      <div class="cols">
+        <figure><div class="phone"><img src="img-zh/admin-setup.webp" width="780" height="1688" alt="管理员模式的初始设置界面" loading="lazy"></div><p class="cap">PIN（再输入一次以确认）</p></figure>
+        <figure><div class="phone"><img src="img-zh/admin-setup-pw.webp" width="780" height="1688" alt="密码设置栏" loading="lazy"></div><p class="cap">密码</p></figure>
+        <figure><div class="phone"><img src="img-zh/admin-setup-pat.webp" width="780" height="1688" alt="3×3图案设置栏" loading="lazy"></div><p class="cap">3×3图案</p></figure>
+        <figure><div class="phone"><img src="img-zh/admin-code.webp" width="780" height="1688" alt="恢复码显示界面" loading="lazy"></div><p class="cap">恢复码只显示一次</p></figure>
+        <figure><div class="phone"><img src="img-zh/admin-unlocked.webp" width="780" height="1688" alt="解锁状态下的管理员模式" loading="lazy"></div><p class="cap">解锁状态下的界面</p></figure>
+        <figure><div class="phone"><img src="img-zh/admin-forgot.webp" width="780" height="1688" alt="忘记 PIN 时的界面" loading="lazy"></div><p class="cap">忘记 PIN 时</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec full" id="mobile">
+    <div>
+      <span class="num">12</span>
+      <h2>iPhone·离线使用的小技巧</h2>
+      <ol class="steps">
+        <li><b>第一次点按后，声音才能使用。</b>如果没有声音，请再点按一次。</li>
+        <li><b>静音开关</b>处于开启状态时，可能不会发声。请在菜单的“设置”里开启“静音开关开启时也发声”。</li>
+        <li><b>添加到主屏幕</b>后，就能像应用一样全屏使用。iPhone 请用 Safari 的分享按钮选择“添加到主屏幕”。Android 请从浏览器菜单选择“安装应用”或“添加到主屏幕”。</li>
+        <li><b>离线</b>：GitHub 公开版只要打开过一次，即使没有网络也能打开并播放。</li>
+        <li><b>较长的音频</b>会占用较多内存。建议使用几分钟以内的文件。</li>
+      </ol>
+      <div class="warn">iPhone 的 Safari 如果长时间不打开该页面，可能会清除已保存的数据。重要的项目请定期用“导出到文件”备份。</div>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="sec full" id="keys">
+    <div>
+      <span class="num">13</span>
+      <h2>用键盘操作</h2>
+      <p class="lead">在电脑上，也可以用键盘播放音板。当前显示的音组里的12个音板，已分配到各个按键上。</p>
+      <div class="tscroll"><table>
+        <tr><th>音板</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
+        <tr><td>音乐</td><td><kbd>1</kbd></td><td><kbd>2</kbd></td><td><kbd>3</kbd></td><td><kbd>4</kbd></td><td><kbd>Q</kbd></td><td><kbd>W</kbd></td><td><kbd>E</kbd></td><td><kbd>R</kbd></td><td><kbd>A</kbd></td><td><kbd>S</kbd></td><td><kbd>D</kbd></td><td><kbd>F</kbd></td></tr>
+        <tr><td>音效</td><td><kbd>7</kbd></td><td><kbd>8</kbd></td><td><kbd>9</kbd></td><td><kbd>0</kbd></td><td><kbd>U</kbd></td><td><kbd>I</kbd></td><td><kbd>O</kbd></td><td><kbd>P</kbd></td><td><kbd>J</kbd></td><td><kbd>K</kbd></td><td><kbd>L</kbd></td><td><kbd>;</kbd></td></tr>
+      </table></div>
+      <p>按 <kbd>Esc</kbd> 键，可以停止所有声音。</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec full" id="faq">
+    <div>
+      <span class="num">14</span>
+      <h2>常见问题</h2>
+      <details><summary>我忘记了 PIN</summary><p>请在锁定状态下的“管理员模式”界面点按“忘记 PIN 时”。你设置过的密保问题、密码、图案、生物识别、恢复码都可以使用。如果一个都没有，可以用等待24小时的方式解锁。项目不会丢失。详情请看<a href="#admin">管理员模式</a>。</p></details>
+      <details><summary>没有声音</summary><p>请先点按一下屏幕，再点按音板。如果还是没有声音，请检查是否处于“声音 关”，主音量或音量滑块是否被调到了0，以及设备的音量是否被调低。iPhone 还请检查静音开关，以及设置里的“静音开关开启时也发声”。</p></details>
+      <details><summary>关闭浏览器后，音板里的内容会消失吗？</summary><p>不会。内容已自动保存，下次打开时依然在。不过，在无痕浏览模式下，或清除了浏览器数据时，内容会消失。</p></details>
+      <details><summary>想在其他手机或电脑上使用同样的音板</summary><p>请用菜单里的“导出到文件”生成文件，然后在另一台设备上使用“从文件导入”。声音也会一起转移。</p></details>
+      <details><summary>可以使用哪些音频文件？</summary><p>你的浏览器能播放的音频文件（MP3、WAV、M4A 等）都可以使用。每个文件最大25MB。</p></details>
+      <details><summary>能给 Spotify 的歌曲添加淡入淡出或循环吗？</summary><p>不能。Spotify 的声音由 Spotify 那边播放，所以在这个应用里无法处理。需要淡入淡出或循环的歌曲，请把你自己的音频文件放进音板。</p></details>
+      <details><summary>我不小心把音板里的内容删掉了</summary><p>没有撤销功能。建议事先用“另存为”或“导出到文件”备份重要的项目，这样更放心。</p></details>
+      <details><summary>不想在演出中误操作</summary><p>把“编辑”保持关闭，就只能点按播放。再配合滑块的“全部锁定”，或用“管理员模式”锁定编辑，就更放心了。</p></details>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a class="appLink" href="https://claude.ai/artifact/2AewRccbhyU58P1rbtovsU">打开 Play on Sound</a>　／　<a href="#top">回到页面顶部</a></p>
+    <p>Play on Sound 使用指南</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* when this guide sits in a "guide/" folder next to the app (GitHub), link to ../ ; otherwise the app link above is used */
+  try {
+    if (/\/guide(\/|\/index\.html)?$/.test(location.pathname)) {
+      var links = document.querySelectorAll('.appLink');
+      for (var i = 0; i < links.length; i++) links[i].setAttribute('href', '../');
+    }
+  } catch (e) { /* ignore */ }
+
+  /* highlight the current section in the top bar */
+  var ids = ['start', 'assign', 'play', 'modes', 'mixer', 'lock', 'pad', 'spotify', 'project', 'prefs', 'admin', 'mobile', 'keys', 'faq'];
+  var links = {};
+  ids.forEach(function (id) { links[id] = document.querySelector('#toc a[href="#' + id + '"]'); });
+  function setCur(id) {
+    ids.forEach(function (k) { if (links[k]) { if (k === id) links[k].setAttribute('aria-current', 'true'); else links[k].removeAttribute('aria-current'); } });
+    var a = links[id];
+    if (a && a.scrollIntoView) { var t = document.getElementById('toc'); try { t.scrollTo({ left: a.offsetLeft - 60, behavior: 'smooth' }); } catch (e) { /* ignore */ } }
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) setCur(e.target.id); });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+
+    /* play the demo videos only while they are on screen */
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
+      var vio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); }
+        });
+      }, { threshold: 0.5 });
+      document.querySelectorAll('video').forEach(function (v) { vio.observe(v); });
+    }
+  }
+})();
+</script>
+<script>
+(function () {
+  var sel = document.getElementById('langsel'); if (!sel) return;
+  sel.value = ((document.getElementById('pagelang') || { dataset: {} }).dataset.lang || 'ja');
+  sel.addEventListener('change', function () {
+    try { localStorage.setItem('guide-lang', sel.value); } catch (e) { /* ignore */ }
+    location.href = sel.value === 'ja' ? 'index.html' : sel.value + '.html';
+  });
+})();
+</script>
+</body>
+</html>

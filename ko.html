@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101211">
+<title>Play on Sound 사용 가이드</title>
+<meta name="description" content="Play on Sound의 기능을 실제 화면과 조작 영상으로 쉽게 설명하는 가이드입니다.">
+<style>
+:root {
+  --bg: #101211; --panel: #181b19; --panel-2: #212522; --edge: #343a36;
+  --ink: #eef0ed; --muted: #9aa39d; --accent: #f2a007; --accent-ink: #1d1400;
+  --good: #b8e07a;
+  --sans: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.75; -webkit-text-size-adjust: 100%; }
+a { color: var(--accent); }
+img, video { display: block; max-width: 100%; }
+.wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
+
+/* top bar */
+.bar { position: sticky; top: 0; z-index: 10; background: rgba(16, 18, 17, 0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--edge); }
+.bar .wrap { display: flex; align-items: center; gap: 12px; height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex: 0 0 auto; }
+.brand svg { width: 30px; height: 30px; }
+.brand b { font-size: 14px; letter-spacing: 0.06em; }
+.toc { flex: 1 1 auto; min-width: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 0 2px; }
+.toc::-webkit-scrollbar { display: none; }
+.toc a { flex: 0 0 auto; text-decoration: none; color: var(--muted); font-size: 13px; padding: 5px 11px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
+.toc a[aria-current="true"] { color: var(--accent-ink); background: var(--accent); }
+.openapp { flex: 0 0 auto; text-decoration: none; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13px; padding: 7px 14px; border-radius: 999px; }
+
+/* hero */
+.hero { display: grid; gap: 28px; padding: 44px 0 28px; align-items: center; }
+.hero h1 { margin: 0 0 12px; font-size: clamp(30px, 6vw, 46px); line-height: 1.15; letter-spacing: 0.01em; }
+.hero h1 span { background: linear-gradient(100deg, #ffe0a0, #f2a007 75%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.hero p { margin: 0 0 18px; color: var(--muted); font-size: 17px; max-width: 34em; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; text-decoration: none; padding: 11px 20px; border-radius: 12px; font-weight: 700; border: 1px solid var(--edge); color: var(--ink); background: var(--panel-2); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.facts { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.facts li { background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; padding: 12px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.facts b { display: block; color: var(--ink); font-size: 20px; font-family: var(--mono); }
+
+/* phone frame */
+.hero > div { min-width: 0; }
+.phone { width: 390px; max-width: 100%; overflow-x: auto; margin: 0 auto; background: none; border: 0; padding: 0; box-shadow: none; border-radius: 0; }
+.phone > img { display: block; width: 390px; max-width: none; height: auto; margin: 0 auto; border-radius: 0; background: #111; outline: 1px solid var(--edge); outline-offset: -1px; }
+.phone > video { width: 100%; height: auto; border-radius: 0; background: #111; outline: 1px solid var(--edge); outline-offset: -1px; }
+.phone.wide { width: 100%; max-width: 844px; overflow: visible; }
+.phone.wide > img { width: 100%; max-width: 844px; }
+.sc { display: none; }
+.vnote { max-width: 470px; margin: 8px auto 0; font-size: 12.5px; color: var(--muted); text-align: center; }
+.phone.vp { width: 100%; max-width: 470px; overflow: visible; }
+.phone.vp > video { aspect-ratio: 776 / 1688; display: block; }
+.cap { margin: 10px auto 0; max-width: 390px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.5; }
+.phone.wide + .cap { max-width: 844px; }
+
+/* sections */
+.sec { display: grid; gap: 26px; padding: 54px 0; border-top: 1px solid var(--edge); }
+.sec > div { min-width: 0; }
+.tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.sec .num { display: inline-block; font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; color: var(--accent); margin-bottom: 6px; }
+.sec h2 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 32px); line-height: 1.3; }
+.sec h3 { margin: 24px 0 6px; font-size: 17px; }
+.sec p { margin: 0 0 12px; }
+.sec .lead { color: var(--muted); font-size: 17px; }
+.steps { counter-reset: s; list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 10px; }
+.steps li { counter-increment: s; position: relative; padding: 12px 14px 12px 52px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; }
+.steps li::before { content: counter(s); position: absolute; left: 14px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 700 14px/26px var(--mono); text-align: center; }
+.tip, .warn { margin: 16px 0; padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.65; border: 1px solid; }
+.tip { background: rgba(184, 224, 122, 0.08); border-color: rgba(184, 224, 122, 0.35); }
+.tip::before { content: "포인트 "; color: var(--good); font-weight: 700; }
+.warn { background: rgba(242, 160, 7, 0.08); border-color: rgba(242, 160, 7, 0.4); }
+.warn::before { content: "주의 "; color: var(--accent); font-weight: 700; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--edge); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; }
+td:first-child { white-space: nowrap; font-weight: 700; }
+kbd { font-family: var(--mono); font-size: 12px; background: var(--panel-2); border: 1px solid var(--edge); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; }
+.legend { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 8px; }
+.legend li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; }
+.legend i { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 700 13px/24px var(--mono); text-align: center; font-style: normal; }
+.cols { display: flex; flex-wrap: wrap; gap: 26px 22px; justify-content: center; }
+.cols figure { margin: 0; flex: 0 1 390px; min-width: 0; }
+details { background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; margin: 10px 0; padding: 0 14px; }
+summary { cursor: pointer; padding: 13px 0; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "＋"; color: var(--accent); }
+details[open] summary::after { content: "－"; }
+details p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 13px; text-align: center; }
+
+@media (min-width: 860px) {
+  .hero { grid-template-columns: 1fr 390px; padding: 70px 0 44px; }
+  .sec { grid-template-columns: minmax(0, 1fr) 410px; gap: 48px; }
+  .sec.flip { grid-template-columns: 410px minmax(0, 1fr); }
+  .sec.flip .media { order: -1; }
+  .media { align-self: start; }
+  .sec.vid { grid-template-columns: minmax(0, 1fr) 470px; }
+  .sec.vid.flip { grid-template-columns: 470px minmax(0, 1fr); }
+  .sec.full { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .phone:not(.vp):not(.wide) { width: calc(100% + 32px); max-width: none; margin-left: -16px; margin-right: -16px; }
+  .sc { display: inline; }
+  .brand b { display: none; }
+  .facts { grid-template-columns: 1fr; }
+  .facts li { display: flex; align-items: baseline; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* language switch */
+.langsel { flex: 0 0 auto; background: var(--panel-2); color: var(--ink); border: 1px solid var(--edge); border-radius: 999px; padding: 6px 10px; font: inherit; font-size: 13px; }
+
+/* i18n: allow long words to wrap */
+li, td, th, p, h1, h2, h3, figcaption, .cap { overflow-wrap: anywhere; }
+table { table-layout: fixed; width: 100%; }
+</style>
+</head>
+<body>
+<div id="pagelang" data-lang="ko" hidden></div>
+<script>
+(function () {
+  try {
+    var L = ((document.getElementById('pagelang') || { dataset: {} }).dataset.lang || 'ja');
+    var saved = localStorage.getItem('guide-lang');
+    var n = String((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
+    var want = /^(ja|en|zh|ko)$/.test(saved || '') ? saved : /^ja/.test(n) ? 'ja' : /^zh/.test(n) ? 'zh' : /^ko/.test(n) ? 'ko' : 'en';
+    if (want !== L) location.replace(want === 'ja' ? 'index.html' : want + '.html');
+  } catch (e) { /* ignore */ }
+})();
+</script>
+
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="페이지 맨 위로">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c322e"/><stop offset="1" stop-color="#111412"/></linearGradient><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd37a"/><stop offset="1" stop-color="#f2a007"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#gT)" stroke="#3a403c" stroke-width="1.5"/><path d="M12 14.5v19a1.5 1.5 0 0 0 2.3 1.3l15-9.5a1.5 1.5 0 0 0 0-2.6l-15-9.5A1.5 1.5 0 0 0 12 14.5z" fill="url(#gA)"/><path d="M33.5 18a9 9 0 0 1 0 12" fill="none" stroke="#f2a007" stroke-width="2.6" stroke-linecap="round"/><path d="M38 12.5a16 16 0 0 1 0 23" fill="none" stroke="#f2a007" stroke-opacity="0.5" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <b>GUIDE</b>
+    </a>
+    <nav class="toc" id="toc" aria-label="목차">
+      <a href="#start">화면 구성</a>
+      <a href="#assign">소리 넣기</a>
+      <a href="#play">재생하기</a>
+      <a href="#modes">재생 방식</a>
+      <a href="#mixer">볼륨·페이드</a>
+      <a href="#lock">잠금</a>
+      <a href="#pad">패드 설정</a>
+      <a href="#spotify">Spotify</a>
+      <a href="#project">프로젝트</a>
+      <a href="#prefs">표시·설정</a>
+      <a href="#admin">관리자 모드</a>
+      <a href="#mobile">iPhone·오프라인</a>
+      <a href="#keys">키 조작</a>
+      <a href="#faq">Q&amp;A</a>
+    </nav>
+    <select class="langsel" id="langsel" aria-label="Language / 言語">
+      <option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option><option value="ko">한국어</option>
+    </select>
+    <a class="openapp appLink" href="https://claude.ai/artifact/2AewRccbhyU58P1rbtovsU">앱 열기</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+
+  <section class="hero">
+    <div>
+      <h1><span>Play on Sound</span><br>사용 가이드</h1>
+      <p>라이브나 이벤트에서 소리를 틀 때 쓸 수 있는 브라우저 샘플러입니다. 패드를 탭하기만 하면 음악도 효과음도 바로 재생할 수 있습니다. 이 가이드는 실제 화면과 조작 영상으로 설명합니다.</p>
+      <div class="cta">
+        <a class="btn primary appLink" href="https://claude.ai/artifact/2AewRccbhyU58P1rbtovsU">앱 열기</a>
+        <a class="btn" href="#assign">먼저 소리를 넣어 보기</a>
+      </div>
+      <ul class="facts">
+        <li><b>120</b>패드 (음악 60 · 효과음 60)</li>
+        <li><b>4</b>가지 재생 방식</li>
+        <li><b>0원</b>설치 불필요 · 오프라인 OK</li>
+      </ul>
+    </div>
+    <div>
+      <div class="phone"><img src="img-ko/home.webp" width="780" height="1688" alt="Play on Sound의 홈 화면. 음악과 효과음 패드가 나란히 있습니다" loading="eager"></div>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section class="sec full" id="start">
+    <div>
+      <span class="num">01</span>
+      <h2>화면 구성</h2>
+      <p class="lead">앱을 열면 위에서부터 차례로 “조작 버튼”, “믹서”, “음악 패드”, “효과음 패드”가 놓여 있습니다.</p>
+      <ol class="legend">
+        <li><i>1</i><span><b>헤더</b>　왼쪽에 프로젝트 이름, 오른쪽에 “편집”과 “메뉴” 버튼이 있습니다.</span></li>
+        <li><i>2</i><span><b>표시 창(녹색 테두리)</b>　지금 만지고 있는 패드의 이름·파일 이름·재생 방식이 표시됩니다.</span></li>
+        <li><i>3</i><span><b>믹서</b>　마스터·음악·효과음의 볼륨과 페이드 시간을 조정합니다.</span></li>
+        <li><i>4</i><span><b>MUSIC(음악)</b>　BGM이나 곡을 넣는 곳입니다. 5개의 뱅크 × 12개의 패드가 있습니다.</span></li>
+        <li><i>5</i><span><b>SOUND EFFECTS(효과음)</b>　박수나 버저처럼 짧은 소리를 넣는 곳입니다. 여기도 5뱅크 × 12개입니다.</span></li>
+      </ol>
+      <div class="tip">“뱅크”는 패드의 페이지와 같은 것입니다. BANK 1~5를 전환하면 다른 12개의 패드가 나타납니다. 전부 합쳐 음악 60개, 효과음 60개를 둘 수 있습니다.</div>
+      <h3>가로 방향으로도 사용할 수 있습니다</h3>
+      <p>스마트폰을 가로로 돌리면 패드가 옆으로 넓게 배치됩니다. 무대에서 책상 위에 올려 두고 사용할 때 편리합니다.</p>
+      <h3>가로 화면 예시</h3>
+      <div class="phone wide"><img src="img-ko/landscape.webp" width="1688" height="780" alt="가로 방향 화면. 패드가 6열로 배치되어 있습니다" loading="lazy"></div>
+      <p class="cap">가로 방향으로 돌리면 패드가 6열로 배치됩니다.</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="sec vid" id="assign">
+    <div>
+      <span class="num">02</span>
+      <h2>패드에 소리 넣기</h2>
+      <p class="lead">처음에는 패드가 모두 비어 있습니다. “편집”을 켜고 소리 파일을 하나씩 넣습니다.</p>
+      <ol class="steps">
+        <li>오른쪽 위의 <b>“편집”</b>을 눌러 켭니다. 패드 주위에 점선이 나타납니다.</li>
+        <li>소리를 넣고 싶은 <b>패드를 탭</b>합니다. 설정 창이 열립니다.</li>
+        <li><b>“파일 선택”</b>을 눌러 스마트폰이나 컴퓨터 안의 오디오 파일을 고릅니다.</li>
+        <li><b>표시 이름</b>을 붙입니다(예: 오프닝). 패드 위에 표시되는 이름입니다.</li>
+        <li>마음에 드는 <b>색상</b>을 고릅니다. 공연 중에 구분하기 쉬워집니다.</li>
+        <li><b>“확인”</b>을 누릅니다. 다시 “편집”을 눌러 끄면 연주할 수 있습니다.</li>
+      </ol>
+      <div class="tip">파일은 컴퓨터에서 <b>패드로 드래그 앤 드롭</b>해서 넣을 수도 있습니다.</div>
+      <div class="warn">파일 하나당 25MB까지입니다. 곡이 길어서 들어가지 않을 때는 오디오 편집 앱으로 짧게 줄여 주세요. 긴 오디오는 스마트폰의 메모리를 많이 사용합니다.</div>
+      <p><b>빼고 싶을 때는:</b> 패드 설정 창에서 “오디오·링크 해제”를 누릅니다. 이름·색상·각 설정도 처음 상태로 돌아갑니다.</p>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/assign.mp4" poster="video/assign.webp" muted loop playsinline controls preload="metadata" aria-label="패드에 소리를 넣는 조작 영상"></video></div>
+      <p class="vnote">🔊 영상은 처음에는 무음으로 재생됩니다. 소리를 들으려면 영상 오른쪽 아래의 스피커를 눌러 주세요.</p>
+      <p class="cap">편집 → 패드 탭 → 파일 선택 → 이름 → 색상 → 확인</p>
+    </div>
+  </section>
+
+  <section class="sec full">
+    <div>
+      <h3 style="margin-top:0">설정 창(패드를 탭했을 때)</h3>
+      <div class="phone"><img src="img-ko/dialog.webp" width="780" height="1688" alt="패드 설정 창" loading="lazy"></div>
+      <p class="cap">파일, 표시 이름, Spotify, 재생 방식, 루프, 색상, 볼륨 등을 이 창에서 정합니다.</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="sec flip vid" id="play">
+    <div>
+      <span class="num">03</span>
+      <h2>재생하기·정지하기</h2>
+      <p class="lead">“편집”이 꺼진 상태에서 패드를 탭하기만 하면 소리가 납니다.</p>
+      <ul>
+        <li>재생 중인 패드는 <b>흰색 테두리</b>와 <b>진행 바</b>로 알 수 있습니다.</li>
+        <li>뱅크 제목에 <b>빨간 점</b>이 붙으면 그 뱅크 어딘가에서 소리가 나고 있다는 뜻입니다. 다른 뱅크를 보고 있어도 재생 중인 것을 알 수 있습니다.</li>
+        <li>“토글” 패드는 한 번 더 탭하면 멈춥니다.</li>
+      </ul>
+      <h3>정지 버튼</h3>
+      <table>
+        <tr><th>버튼</th><th>기능</th></tr>
+        <tr><td>모두 정지</td><td>재생 중인 소리를 모두 멈춥니다.</td></tr>
+        <tr><td>정지: 음악</td><td>음악 패드만 멈춥니다.</td></tr>
+        <tr><td>정지: 효과음</td><td>효과음 패드만 멈춥니다.</td></tr>
+        <tr><td>페이드 정지</td><td>볼륨을 천천히 낮추면서 모두 멈춥니다.</td></tr>
+        <tr><td>소리 ON / OFF</td><td>누를 때마다 전체 소리를 내거나 끄도록 전환합니다.</td></tr>
+      </table>
+      <div class="tip">패드를 재생하는 방식은 패드마다 바꿀 수 있습니다. 다음의 “재생 방식”을 확인해 주세요.</div>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/play.mp4" poster="video/play.webp" muted loop playsinline controls preload="metadata" aria-label="패드를 재생하는 조작 영상"></video></div>
+      <p class="vnote">🔊 영상은 처음에는 무음으로 재생됩니다. 소리를 들으려면 영상 오른쪽 아래의 스피커를 눌러 주세요.</p>
+      <p class="cap">BGM을 재생하고 크로스페이드로 다음 곡으로 넘어갑니다. 효과음도 겹쳐서 재생합니다.</p>
+    </div>
+  </section>
+
+  <section class="sec full">
+    <div>
+      <h3 style="margin-top:0">재생 중인 화면</h3>
+      <div class="phone"><img src="img-ko/playing.webp" width="780" height="1688" alt="패드가 재생 중인 화면. 흰색 테두리와 진행 바가 표시되어 있습니다" loading="lazy"></div>
+      <p class="cap">재생 중인 패드는 흰색 테두리로 둘러싸이고, 아래에 진행 바가 나타납니다.</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="sec" id="modes">
+    <div>
+      <span class="num">04</span>
+      <h2>4가지 재생 방식</h2>
+      <p class="lead">패드마다 “어떻게 재생할지”를 고를 수 있습니다. 패드 설정 창의 “재생 방식”에서 바꿉니다.</p>
+      <table>
+        <tr><th>재생 방식</th><th>동작</th><th>추천 용도</th></tr>
+        <tr><td>무제한 (중첩 재생)</td><td>탭할 때마다 겹쳐서 재생됩니다.</td><td>박수, 환호, 짧은 효과음</td></tr>
+        <tr><td>드럼</td><td>탭할 때마다 이전 소리를 멈추고 처음부터 다시 재생합니다.</td><td>드럼, 리듬, 연타하는 소리</td></tr>
+        <tr><td>토글</td><td>탭하면 재생, 한 번 더 탭하면 정지합니다.</td><td>BGM, 곡</td></tr>
+        <tr><td>누르는 동안</td><td>손가락을 대고 있는 동안만 재생되고, 떼면 멈춥니다.</td><td>버저, 경보음</td></tr>
+      </table>
+      <h3>루프(반복)</h3>
+      <p>“루프”에 체크하면 끝까지 재생된 뒤 처음으로 돌아가 반복 재생됩니다. BGM에 편리합니다.</p>
+      <div class="tip">기본 설정은 음악 패드가 “토글”, 효과음 패드가 “무제한 (중첩 재생)”입니다.</div>
+    </div>
+    <div class="media">
+      <div class="phone"><img src="img-ko/dialog.webp" width="780" height="1688" alt="재생 방식 선택란이 있는 설정 창" loading="lazy"></div>
+      <p class="cap">“재생 방식”과 “루프”는 이 창에 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="sec flip" id="mixer">
+    <div>
+      <span class="num">05</span>
+      <h2>볼륨과 페이드</h2>
+      <p class="lead">화면 위쪽의 믹서에서 전체 소리를 조정합니다.</p>
+      <table>
+        <tr><th>항목</th><th>기능</th></tr>
+        <tr><td>마스터</td><td>전체 볼륨입니다. 초기값은 100%입니다.</td></tr>
+        <tr><td>음악 볼륨</td><td>음악 패드만의 볼륨입니다.</td></tr>
+        <tr><td>효과음 볼륨</td><td>효과음 패드만의 볼륨입니다.</td></tr>
+        <tr><td>페이드 시간</td><td>멈추거나 전환할 때 소리를 천천히 바꾸는 길이(초)입니다.</td></tr>
+        <tr><td>크로스페이드</td><td>켜 두면 다음 곡을 재생했을 때 이전 곡이 겹치듯이 서서히 사라집니다.</td></tr>
+      </table>
+      <h3>크로스페이드 사용법</h3>
+      <ol class="steps">
+        <li>“MUSIC”의 <b>크로스페이드</b> 버튼을 눌러 켭니다.</li>
+        <li><b>페이드 시간</b>을 2초 정도로 설정합니다.</li>
+        <li>곡이 재생 중일 때 다른 곡의 패드를 탭합니다.</li>
+      </ol>
+      <h3>전체 이퀄라이저 (ON/OFF 가능)</h3>
+      <p>앱 전체의 음질(저음·고음 등)을 조정할 수 있습니다. 사용하지 않는 분을 위해 <b>ON/OFF 스위치</b>가 있습니다. OFF일 때는 소리가 바뀌지 않습니다.</p>
+      <ol class="steps">
+        <li>메뉴의 <b>“이퀄라이저”</b>를 엽니다.</li>
+        <li>맨 위의 스위치를 <b>ON</b>으로 합니다.</li>
+        <li>세로 막대를 손가락으로 쓸어서 조정합니다. 63Hz·125Hz·250Hz·500Hz·1kHz·2kHz·4kHz·8kHz·16kHz의 <b>9개 대역</b>을 각각 −10~+10 dB로 움직일 수 있습니다.</li>
+        <li>어떻게 할지 모르겠을 때는 <b>프리셋</b>(균형·저음 강조·부드럽게·다이내믹·선명하게·고음 강조)을 누릅니다. 직접 막대를 움직이면 “사용자 지정”이 됩니다.</li>
+        <li>아래의 3개 스위치로 <b>UHQ 업스케일러</b>(고음을 또렷하게)·<b>콘서트홀</b>(홀에서 듣는 듯한 울림)·<b>입체 음향</b>(소리를 좌우로 넓게 퍼뜨림. Dolby Atmos 같은 느낌의 확장감이며, 진짜 Dolby 처리는 아닙니다)을 각각 ON/OFF할 수 있습니다.</li>
+        <li>마음에 드는 설정은 이름을 입력하고 <b>“현재 설정 저장”</b>을 누르면 <b>내 프리셋</b>에 남겨 둘 수 있습니다(12개까지). 막대의 높이와 3개의 스위치가 함께 저장되며, 탭해서 불러올 수 있습니다. “삭제”는 두 번 누르면 지워집니다.</li>
+      </ol>
+      <div class="tip">이 이퀄라이저는 음악과 효과음 전체에 적용됩니다. 패드 하나만의 음질은 패드 설정의 “이퀄라이저”(저음역·중음역·고음역)에서 조정합니다. 설정은 이 브라우저에 저장됩니다.</div>
+      <div class="tip">스마트폰 전체 볼륨은 기기의 볼륨 버튼으로 조정합니다. 웹페이지에서는 스마트폰의 볼륨을 읽거나 바꿀 수 없으므로, 마스터는 100%로 두고 기기 볼륨으로 맞추는 것을 권장합니다.</div>
+    </div>
+    <div class="media">
+      <div class="phone"><img src="img-ko/home.webp" width="780" height="1688" alt="홈 화면. 위쪽이 믹서입니다" loading="lazy"></div>
+      <p class="cap">화면 위쪽이 믹서입니다.</p>
+      <div class="cols" style="margin-top:26px"><figure><div class="phone"><img src="img-ko/menu-eq.webp" width="780" height="1688" alt="이퀄라이저 화면. ON/OFF 스위치와 9개의 세로 막대, 프리셋" loading="lazy"></div><p class="cap">메뉴 → 이퀄라이저</p></figure><figure><div class="phone"><img src="img-ko/menu-eq2.webp" width="780" height="1688" alt="3개의 이펙트 스위치와 내 프리셋" loading="lazy"></div><p class="cap">스위치와 내 프리셋</p></figure></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="sec vid" id="lock">
+    <div>
+      <span class="num">06</span>
+      <h2>볼륨·페이드 잠금</h2>
+      <p class="lead">공연 중에 실수로 슬라이더를 건드려 볼륨이 바뀌는 것을 막는 기능입니다.</p>
+      <ul>
+        <li>각 슬라이더 오른쪽에 있는 <b>열쇠 버튼</b>을 누르면 그 슬라이더가 고정됩니다. 한 번 더 누르면 해제됩니다.</li>
+        <li><b>모두 잠금</b> 버튼으로 4개를 한꺼번에 잠글 수 있습니다. 한 번 더 누르면 전부 해제됩니다.</li>
+        <li><b>마스터를 잠그면</b> 페이드 시간 외의 슬라이더(음악·효과음 볼륨)도 조작할 수 없게 됩니다.</li>
+      </ul>
+      <div class="tip">잠가 두어도 패드는 재생할 수 있습니다. “모두 정지”와 “소리 ON / OFF”도 평소처럼 사용할 수 있습니다.</div>
+      <p>잠금 상태는 프로젝트별로 저장됩니다.</p>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/lock.mp4" poster="video/lock.webp" muted loop playsinline controls preload="metadata" aria-label="슬라이더를 잠그는 조작 영상"></video></div>
+      <p class="vnote">🔊 영상은 처음에는 무음으로 재생됩니다. 소리를 들으려면 영상 오른쪽 아래의 스피커를 눌러 주세요.</p>
+      <p class="cap">마스터를 잠그면 볼륨 슬라이더가 움직이지 않게 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="sec flip" id="pad">
+    <div>
+      <span class="num">07</span>
+      <h2>패드별 세부 설정</h2>
+      <p class="lead">패드 설정 창에서는 패드마다 소리가 나는 방식을 조정할 수 있습니다.</p>
+      <table>
+        <tr><th>항목</th><th>기능</th></tr>
+        <tr><td>최대 볼륨</td><td>이 패드의 볼륨입니다. 다른 소리보다 너무 클 때 낮춥니다.</td></tr>
+        <tr><td>밸런스</td><td>좌우 소리의 배분입니다. 중앙이 표준입니다.</td></tr>
+        <tr><td>재생 위치</td><td>소리의 중간부터 시작하고 싶을 때의 시작 위치(초)입니다.</td></tr>
+        <tr><td>페이드 인</td><td>재생을 시작할 때 소리가 점점 커지는 길이입니다.</td></tr>
+        <tr><td>페이드 아웃</td><td>멈출 때 소리가 점점 작아지는 길이입니다.</td></tr>
+        <tr><td>이퀄라이저</td><td>저음역·중음역·고음역의 3개로 음색을 다듬습니다(± 범위에서 조정).</td></tr>
+      </table>
+      <h3>창 아래의 버튼</h3>
+      <table>
+        <tr><td>미리 듣기</td><td>확인을 누르기 전에 지금 설정으로 재생해서 확인합니다.</td></tr>
+        <tr><td>복사 / 붙여넣기</td><td>설정을 다른 패드에 복사합니다. 같은 설정을 여러 개 만들 때 편리합니다.</td></tr>
+        <tr><td>설정 초기화</td><td>볼륨이나 페이드 등을 기본 설정으로 되돌립니다. 소리와 이름, 색상은 그대로 남습니다.</td></tr>
+        <tr><td>오디오·링크 해제</td><td>패드를 비웁니다. 이름·색상·각 설정도 처음 상태로 돌아갑니다.</td></tr>
+      </table>
+      <div class="tip">“편집”을 켜는 순간 재생 중인 소리는 자동으로 멈춥니다. 설정하는 동안 소리가 계속 나는 일은 없습니다.</div>
+    </div>
+    <div class="media">
+      <div class="phone"><img src="img-ko/dialog-eq.webp" width="780" height="1688" alt="이퀄라이저를 연 설정 창" loading="lazy"></div>
+      <p class="cap">“이퀄라이저”를 열면 저음역·중음역·고음역 슬라이더가 나타납니다.</p>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="sec" id="spotify">
+    <div>
+      <span class="num">08</span>
+      <h2>Spotify 패드</h2>
+      <p class="lead">Spotify URL을 붙여넣으면 곡·앨범·플레이리스트를 여는 패드를 만들 수 있습니다.</p>
+      <ol class="steps">
+        <li>Spotify 앱에서 곡이나 플레이리스트의 <b>“공유” → “링크 복사”</b>를 합니다.</li>
+        <li>“편집”을 켜고 패드를 탭합니다.</li>
+        <li><b>Spotify</b> 입력란에 복사한 URL을 붙여넣습니다.</li>
+        <li>이름과 색상을 정하고 “확인”을 누릅니다.</li>
+      </ol>
+      <p>패드 위에 <b>SPOTIFY</b>라는 표시가 붙습니다. 탭하면 Spotify 앱(또는 웹)이 열립니다.</p>
+      <div class="warn">Spotify의 소리는 Spotify 쪽에서 재생됩니다. 이 앱에서 페이드·이퀄라이저·루프 등을 적용할 수는 없습니다(Spotify의 구조상 불가능하기 때문입니다).</div>
+    </div>
+    <div class="media">
+      <div class="cols">
+        <figure><div class="phone"><img src="img-ko/dialog-spotify.webp" width="780" height="1688" alt="Spotify URL을 입력한 설정 창" loading="lazy"></div><p class="cap">URL 붙여넣기</p></figure>
+        <figure><div class="phone"><img src="img-ko/spotify-pad.webp" width="780" height="1688" alt="SPOTIFY 표시가 붙은 패드" loading="lazy"></div><p class="cap">표시가 붙습니다</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="sec flip vid" id="project">
+    <div>
+      <span class="num">09</span>
+      <h2>프로젝트 저장과 관리</h2>
+      <p class="lead">패드의 내용을 하나의 묶음(프로젝트)으로 얼마든지 저장할 수 있습니다. 라이브별, 이벤트별로 나누어 두면 편리합니다.</p>
+      <p>변경 사항은 그때그때 <b>자동으로 저장</b>됩니다. 저장 버튼을 누르는 것을 잊어도 괜찮습니다.</p>
+      <p>오른쪽 위의 <b>“메뉴”</b>에서 다음 조작을 할 수 있습니다.</p>
+      <table>
+        <tr><th>메뉴</th><th>기능</th></tr>
+        <tr><td>새로 만들기</td><td>빈 프로젝트를 만들어 전환합니다.</td></tr>
+        <tr><td>열기</td><td>저장해 둔 프로젝트 목록에서 골라 엽니다.</td></tr>
+        <tr><td>덮어쓰기 저장</td><td>현재 상태를 지금 바로 저장합니다.</td></tr>
+        <tr><td>다른 이름으로 저장</td><td>소리까지 포함해 복제하여 다른 이름으로 저장합니다.</td></tr>
+        <tr><td>프로젝트 이름 변경</td><td>현재 프로젝트의 이름을 바꿉니다. 패드 설정이나 오디오는 그대로입니다.</td></tr>
+        <tr><td>삭제</td><td>선택한 프로젝트를 삭제합니다. 되돌릴 수 없습니다.</td></tr>
+        <tr><td>파일로 내보내기</td><td>프로젝트를 소리째 하나의 파일로 만듭니다. 백업이나 다른 기기로 옮길 때 사용합니다. 파일 이름은 “프로젝트 이름-play on sound”가 됩니다.</td></tr>
+        <tr><td>파일에서 불러오기</td><td>내보낸 파일을 새 프로젝트로 엽니다.</td></tr>
+      </table>
+      <div class="tip">데이터는 사용 중인 브라우저 안에 저장됩니다. 기기를 바꿀 때나 브라우저 데이터를 지울 때는 먼저 “파일로 내보내기”로 저장해 주세요.</div>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/project.mp4" poster="video/project.webp" muted loop playsinline controls preload="metadata" aria-label="프로젝트를 저장하고 전환하는 조작 영상"></video></div>
+      <p class="vnote">🔊 영상은 처음에는 무음으로 재생됩니다. 소리를 들으려면 영상 오른쪽 아래의 스피커를 눌러 주세요.</p>
+      <p class="cap">다른 이름으로 저장 → 새로 만들기 → 열기로 전환</p>
+    </div>
+  </section>
+
+  <section class="sec full">
+    <div>
+      <h3 style="margin-top:0">메뉴 화면</h3>
+      <div class="cols">
+        <figure><div class="phone"><img src="img-ko/menu.webp" width="780" height="1688" alt="메뉴 목록" loading="lazy"></div><p class="cap">메뉴</p></figure>
+        <figure><div class="phone"><img src="img-ko/menu-open.webp" width="780" height="1688" alt="프로젝트 목록" loading="lazy"></div><p class="cap">열기</p></figure>
+        <figure><div class="phone"><img src="img-ko/menu-saveas.webp" width="780" height="1688" alt="다른 이름으로 저장 화면" loading="lazy"></div><p class="cap">다른 이름으로 저장</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="sec" id="prefs">
+    <div>
+      <span class="num">10</span>
+      <h2>표시와 설정, 잠금</h2>
+      <h3>표시</h3>
+      <ul>
+        <li><b>키 표시</b>: 패드에 키보드 키 이름을 표시할지 선택합니다. “자동”은 키보드가 있는 환경에서만 표시합니다.</li>
+        <li><b>진행 바</b>: 패드 아래의 재생 위치 바를 표시할지 선택합니다.</li>
+        <li><b>패드 높이</b>: 패드의 세로 크기를 “낮음·표준·높음” 중에서 선택합니다.</li>
+      </ul>
+      <h3>설정</h3>
+      <ul>
+        <li><b>Language / 言語</b>: 앱의 표시 언어를 日本語·English·简体中文·한국어 중에서 선택합니다. 화면 위쪽의 '편집'과 '메뉴' 사이에 있는 <b>🌐 버튼</b>이나, 메뉴 맨 위의 <b>'Language / 言語'</b>에서 전환합니다. 초기값은 기기나 브라우저의 언어에 맞춰 정해집니다. 전환하면 앱이 다시 불러와지며, 저장한 프로젝트는 그대로 남습니다.</li>
+        <li><b>동시 발음 수</b>: 동시에 재생할 수 있는 소리의 수입니다. 오래된 기기에서 소리가 끊길 때는 수를 줄입니다.</li>
+        <li><b>무음 스위치가 켜져 있어도 소리 내기</b>: iPhone의 무음 스위치가 켜져 있어도 소리가 나도록 합니다.</li>
+        <li><b>화면 자동 꺼짐 방지</b>: 연주 중에 화면이 꺼지지 않도록 합니다.</li>
+        <li><b>모든 데이터 삭제</b>: 모든 프로젝트와 오디오를 삭제합니다. 되돌릴 수 없습니다.</li>
+      </ul>
+      <h3>관리자 모드(편집 잠금)</h3>
+      <p>PIN으로 편집을 잠글 수 있습니다. PIN을 잊어버렸을 때의 해제 방법도 여러 가지 마련되어 있습니다. 자세한 내용은 <a href="#admin">다음의 “관리자 모드”</a>를 확인해 주세요.</p>
+    </div>
+    <div class="media">
+      <div class="cols">
+        <figure><div class="phone"><img src="img-ko/menu-display.webp" width="780" height="1688" alt="표시 설정 화면" loading="lazy"></div><p class="cap">표시</p></figure>
+        <figure><div class="phone"><img src="img-ko/menu-settings.webp" width="780" height="1688" alt="설정 화면" loading="lazy"></div><p class="cap">설정</p></figure>
+      </div>
+      <div class="cols" style="margin-top:26px"><figure><div class="phone"><img src="img-ko/menu-admin.webp" width="780" height="1688" alt="관리자 모드 설정 화면" loading="lazy"></div><p class="cap">관리자 모드(처음 설정)</p></figure></div>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="sec" id="admin">
+    <div>
+      <span class="num">11</span>
+      <h2>관리자 모드와 PIN을 잊어버렸을 때</h2>
+      <p class="lead">PIN을 정하면 편집 등을 잠글 수 있습니다. 다른 사람에게 무대 조작을 맡길 때나 공연 중의 조작 실수를 막고 싶을 때 사용합니다.</p>
+      <h3>잠금 설정하기</h3>
+      <ol class="steps">
+        <li>메뉴의 <b>“관리자 모드”</b>를 엽니다.</li>
+        <li>4~8자리 <b>PIN</b>을 입력합니다. 확인을 위해 같은 번호를 한 번 더 입력합니다.</li>
+        <li><b>“PIN을 잊어버린 경우의 복구 방법”</b>에서 필요한 것을 설정합니다(선택). 화면이 길기 때문에 아래로 스크롤해 주세요.</li>
+        <li><b>“잠금 활성화”</b>를 누릅니다.</li>
+        <li>화면에 <b>복구 코드</b>가 나타납니다. 반드시 적어 두고 “메모했습니다”를 누릅니다.</li>
+        <li>메뉴의 <b>“지금 잠그기”</b>로 잠깁니다.</li>
+      </ol>
+      <p><b>잠금 중에 할 수 없는 것:</b> 편집, Spotify 검색, 새로 만들기, 다른 이름으로 저장, 프로젝트 이름 변경, 삭제, 파일에서 불러오기.<br><b>잠금 중에도 할 수 있는 것:</b> 연주, 볼륨 조작, 프로젝트 열기, 파일로 내보내기.</p>
+      <h3>해제하기</h3>
+      <p>메뉴의 “관리자 모드”에서 PIN을 입력하고 “해제”를 누릅니다.</p>
+      <h3>PIN을 잊어버렸을 때</h3>
+      <p>잠금 중인 “관리자 모드” 화면에서 <b>“PIN을 잊어버린 경우”</b>를 누릅니다. 설정해 둔 방법이 나열되므로, 그중 하나로 해제할 수 있습니다. 프로젝트는 삭제되지 않습니다.</p>
+      <div class="tscroll"><table>
+        <tr><th>방법</th><th>진행 방법</th><th>주의</th></tr>
+        <tr><td>비밀 질문</td><td>질문을 고르거나(또는 직접 작성하여) 답을 정해 둡니다. 답을 입력하면 해제됩니다. 히라가나·가타카나, 대소문자, 공백의 차이는 구분하지 않습니다.</td><td>5번 틀리면 10분간 답할 수 없습니다</td></tr>
+        <tr><td>비밀번호</td><td>4~32자의 비밀번호를 정합니다. 설정할 때는 확인을 위해 두 번 입력합니다.</td><td>5번 틀리면 10분간 답할 수 없습니다</td></tr>
+        <tr><td>패턴</td><td>3×3 점을 4개 이상 그려서 정합니다. 확인을 위해 두 번 입력합니다. 손가락으로 그려도, 순서대로 탭해도 됩니다.</td><td>5번 틀리면 10분간 답할 수 없습니다</td></tr>
+        <tr><td>생체 인증</td><td>기기의 지문·얼굴 인식(또는 화면 잠금)으로 본인 확인을 하여 해제합니다.</td><td>HTTPS로 연 페이지와 지원하는 기기가 필요합니다. 등록한 기기와 브라우저에서만 사용할 수 있습니다. claude.ai 위의 앱에서는 사용할 수 없습니다</td></tr>
+        <tr><td>복구 코드</td><td>PIN을 설정했을 때 한 번만 표시되는 “XXXXX-XXXXX” 형식의 코드입니다. 입력하면 해제됩니다.</td><td>종이 등에 적어 두세요. 다시 표시할 수는 없지만, 잠금을 해제한 상태라면 새로 발급할 수 있습니다</td></tr>
+        <tr><td>24시간 기다리기</td><td>어떤 방법도 쓸 수 없을 때의 마지막 수단입니다. “해제 신청”을 누르면 24시간 후에 해제할 수 있습니다.</td><td>신청 중에 PIN이 기억나서 입력하면 신청이 자동으로 취소됩니다</td></tr>
+      </table></div>
+      <p>해제한 뒤에는 필요하면 새 PIN을 설정해 주세요.</p>
+      <h3>나중에 복구 방법을 설정·변경하기</h3>
+      <p>잠금을 해제한 상태에서 메뉴의 “관리자 모드”를 엽니다. “비밀 질문”, “비밀번호”, “패턴”, “생체 인증”, “복구 코드 새로 발급”에서 설정·변경·삭제를 할 수 있습니다.</p>
+      <div class="warn">이 관리자 모드는 브라우저 안에서만 동작하는 간이 잠금입니다. 실수로 조작하는 것을 막기 위한 것이며, 다른 사람으로부터 강력하게 보호하는 장치는 아닙니다. PIN은 생일 등 추측하기 쉬운 번호를 피하고, 비밀 질문의 답도 다른 사람이 모르는 것으로 정해 주세요.</div>
+    </div>
+    <div class="media">
+      <div class="cols">
+        <figure><div class="phone"><img src="img-ko/admin-setup.webp" width="780" height="1688" alt="관리자 모드의 처음 설정 화면" loading="lazy"></div><p class="cap">PIN(확인용으로 한 번 더 입력)</p></figure>
+        <figure><div class="phone"><img src="img-ko/admin-setup-pw.webp" width="780" height="1688" alt="비밀번호 설정란" loading="lazy"></div><p class="cap">비밀번호</p></figure>
+        <figure><div class="phone"><img src="img-ko/admin-setup-pat.webp" width="780" height="1688" alt="3×3 패턴 설정란" loading="lazy"></div><p class="cap">3×3 패턴</p></figure>
+        <figure><div class="phone"><img src="img-ko/admin-code.webp" width="780" height="1688" alt="복구 코드 표시" loading="lazy"></div><p class="cap">복구 코드는 한 번만 표시됩니다</p></figure>
+        <figure><div class="phone"><img src="img-ko/admin-unlocked.webp" width="780" height="1688" alt="해제 중인 관리자 모드" loading="lazy"></div><p class="cap">해제 중인 화면</p></figure>
+        <figure><div class="phone"><img src="img-ko/admin-forgot.webp" width="780" height="1688" alt="PIN을 잊어버린 경우의 화면" loading="lazy"></div><p class="cap">PIN을 잊어버린 경우</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec full" id="mobile">
+    <div>
+      <span class="num">12</span>
+      <h2>iPhone·오프라인에서 사용하는 요령</h2>
+      <ol class="steps">
+        <li><b>처음 탭할 때 소리를 사용할 수 있게 됩니다.</b> 소리가 나지 않으면 한 번 더 탭해 주세요.</li>
+        <li><b>무음 스위치</b>가 켜져 있으면 소리가 나지 않을 수 있습니다. 메뉴의 “설정” → “무음 스위치가 켜져 있어도 소리 내기”를 켜 주세요.</li>
+        <li><b>홈 화면에 추가</b>하면 앱처럼 전체 화면으로 사용할 수 있습니다. iPhone은 Safari의 공유 버튼에서 “홈 화면에 추가”를 누릅니다. Android는 브라우저 메뉴에서 “앱 설치” 또는 “홈 화면에 추가”를 누릅니다.</li>
+        <li><b>오프라인</b>: GitHub 공개 버전은 한 번 열어 두면 신호가 없어도 열어서 재생할 수 있습니다.</li>
+        <li><b>긴 오디오</b>는 메모리를 많이 사용합니다. 몇 분 이내의 파일을 권장합니다.</li>
+      </ol>
+      <div class="warn">iPhone의 Safari는 오랫동안 그 페이지를 열지 않으면 저장한 데이터를 지우는 경우가 있습니다. 중요한 프로젝트는 정기적으로 “파일로 내보내기”로 백업해 주세요.</div>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="sec full" id="keys">
+    <div>
+      <span class="num">13</span>
+      <h2>키보드로 조작하기</h2>
+      <p class="lead">컴퓨터에서는 키보드로도 패드를 재생할 수 있습니다. 표시 중인 뱅크의 12개 패드가 키에 지정되어 있습니다.</p>
+      <div class="tscroll"><table>
+        <tr><th>패드</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
+        <tr><td>음악</td><td><kbd>1</kbd></td><td><kbd>2</kbd></td><td><kbd>3</kbd></td><td><kbd>4</kbd></td><td><kbd>Q</kbd></td><td><kbd>W</kbd></td><td><kbd>E</kbd></td><td><kbd>R</kbd></td><td><kbd>A</kbd></td><td><kbd>S</kbd></td><td><kbd>D</kbd></td><td><kbd>F</kbd></td></tr>
+        <tr><td>효과음</td><td><kbd>7</kbd></td><td><kbd>8</kbd></td><td><kbd>9</kbd></td><td><kbd>0</kbd></td><td><kbd>U</kbd></td><td><kbd>I</kbd></td><td><kbd>O</kbd></td><td><kbd>P</kbd></td><td><kbd>J</kbd></td><td><kbd>K</kbd></td><td><kbd>L</kbd></td><td><kbd>;</kbd></td></tr>
+      </table></div>
+      <p><kbd>Esc</kbd> 키로 모든 소리를 멈춥니다.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec full" id="faq">
+    <div>
+      <span class="num">14</span>
+      <h2>자주 묻는 질문</h2>
+      <details><summary>PIN을 잊어버렸어요</summary><p>잠금 중인 “관리자 모드” 화면에서 “PIN을 잊어버린 경우”를 눌러 주세요. 비밀 질문·비밀번호·패턴·생체 인증·복구 코드 중 설정해 둔 것을 사용할 수 있습니다. 어느 것도 없을 때는 24시간 기다리는 방법으로 해제할 수 있습니다. 프로젝트는 삭제되지 않습니다. 자세한 내용은 <a href="#admin">관리자 모드</a>를 확인해 주세요.</p></details>
+      <details><summary>소리가 나지 않아요</summary><p>먼저 화면을 한 번 탭하고, 다시 패드를 눌러 보세요. 그래도 소리가 나지 않으면 “소리 OFF”로 되어 있지 않은지, 마스터나 볼륨 슬라이더가 0으로 되어 있지 않은지, 기기의 볼륨이 낮춰져 있지 않은지 확인해 주세요. iPhone은 무음 스위치와 설정의 “무음 스위치가 켜져 있어도 소리 내기”도 확인해 주세요.</p></details>
+      <details><summary>브라우저를 닫으면 패드의 내용이 사라지나요?</summary><p>사라지지 않습니다. 자동으로 저장되어 있어서 다음에 열 때도 남아 있습니다. 다만 비공개 브라우징을 사용한 경우나 브라우저 데이터를 지운 경우에는 사라집니다.</p></details>
+      <details><summary>다른 스마트폰이나 컴퓨터에서도 같은 패드를 사용하고 싶어요</summary><p>메뉴의 “파일로 내보내기”로 파일을 만들고, 다른 기기에서 “파일에서 불러오기”를 사용해 주세요. 소리도 함께 옮길 수 있습니다.</p></details>
+      <details><summary>어떤 오디오 파일을 사용할 수 있나요?</summary><p>사용 중인 브라우저에서 재생할 수 있는 오디오 파일(MP3, WAV, M4A 등)을 사용할 수 있습니다. 파일 하나당 25MB까지입니다.</p></details>
+      <details><summary>Spotify 곡에 페이드나 루프를 적용할 수 있나요?</summary><p>적용할 수 없습니다. Spotify의 소리는 Spotify 쪽에서 재생되기 때문에 이 앱에서는 가공할 수 없습니다. 페이드나 루프가 필요한 곡은 가지고 계신 오디오 파일을 패드에 넣어 주세요.</p></details>
+      <details><summary>실수로 패드를 지워 버렸어요</summary><p>되돌리는 기능은 없습니다. 중요한 프로젝트는 미리 “다른 이름으로 저장”이나 “파일로 내보내기”로 백업해 두면 안심할 수 있습니다.</p></details>
+      <details><summary>공연 중에 조작 실수를 하고 싶지 않아요</summary><p>“편집”을 꺼 두면 탭해서 재생하기만 할 수 있습니다. 여기에 슬라이더의 “모두 잠금”이나 “관리자 모드”의 편집 잠금을 사용하면 더 안심할 수 있습니다.</p></details>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a class="appLink" href="https://claude.ai/artifact/2AewRccbhyU58P1rbtovsU">Play on Sound 열기</a>　/　<a href="#top">페이지 맨 위로</a></p>
+    <p>Play on Sound 사용 가이드</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* when this guide sits in a "guide/" folder next to the app (GitHub), link to ../ ; otherwise the app link above is used */
+  try {
+    if (/\/guide(\/|\/index\.html)?$/.test(location.pathname)) {
+      var links = document.querySelectorAll('.appLink');
+      for (var i = 0; i < links.length; i++) links[i].setAttribute('href', '../');
+    }
+  } catch (e) { /* ignore */ }
+
+  /* highlight the current section in the top bar */
+  var ids = ['start', 'assign', 'play', 'modes', 'mixer', 'lock', 'pad', 'spotify', 'project', 'prefs', 'admin', 'mobile', 'keys', 'faq'];
+  var links = {};
+  ids.forEach(function (id) { links[id] = document.querySelector('#toc a[href="#' + id + '"]'); });
+  function setCur(id) {
+    ids.forEach(function (k) { if (links[k]) { if (k === id) links[k].setAttribute('aria-current', 'true'); else links[k].removeAttribute('aria-current'); } });
+    var a = links[id];
+    if (a && a.scrollIntoView) { var t = document.getElementById('toc'); try { t.scrollTo({ left: a.offsetLeft - 60, behavior: 'smooth' }); } catch (e) { /* ignore */ } }
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) setCur(e.target.id); });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+
+    /* play the demo videos only while they are on screen */
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
+      var vio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); }
+        });
+      }, { threshold: 0.5 });
+      document.querySelectorAll('video').forEach(function (v) { vio.observe(v); });
+    }
+  }
+})();
+</script>
+<script>
+(function () {
+  var sel = document.getElementById('langsel'); if (!sel) return;
+  sel.value = ((document.getElementById('pagelang') || { dataset: {} }).dataset.lang || 'ja');
+  sel.addEventListener('change', function () {
+    try { localStorage.setItem('guide-lang', sel.value); } catch (e) { /* ignore */ }
+    location.href = sel.value === 'ja' ? 'index.html' : sel.value + '.html';
+  });
+})();
+</script>
+</body>
+</html>
