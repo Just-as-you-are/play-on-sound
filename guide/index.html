@@ -112,37 +112,51 @@ footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe
   .facts li { display: flex; align-items: baseline; gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* language switch */
+.langsel { flex: 0 0 auto; background: var(--panel-2); color: var(--ink); border: 1px solid var(--edge); border-radius: 999px; padding: 6px 10px; font: inherit; font-size: 13px; }
+
+/* i18n: allow long words to wrap */
+li, td, th, p, h1, h2, h3, figcaption, .cap { overflow-wrap: anywhere; }
+table { table-layout: fixed; width: 100%; }
+.langpage[hidden] { display: none; }
 </style>
 </head>
 <body>
+<div class="langpage" data-lang="ja" data-title="Play on Sound 使い方ガイド">
+
+
+
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="ページの先頭へ">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c322e"/><stop offset="1" stop-color="#111412"/></linearGradient><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd37a"/><stop offset="1" stop-color="#f2a007"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#gT)" stroke="#3a403c" stroke-width="1.5"/><path d="M12 14.5v19a1.5 1.5 0 0 0 2.3 1.3l15-9.5a1.5 1.5 0 0 0 0-2.6l-15-9.5A1.5 1.5 0 0 0 12 14.5z" fill="url(#gA)"/><path d="M33.5 18a9 9 0 0 1 0 12" fill="none" stroke="#f2a007" stroke-width="2.6" stroke-linecap="round"/><path d="M38 12.5a16 16 0 0 1 0 23" fill="none" stroke="#f2a007" stroke-opacity="0.5" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <a class="brand" href="#ja-top" aria-label="ページの先頭へ">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ja-gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c322e"/><stop offset="1" stop-color="#111412"/></linearGradient><linearGradient id="ja-gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd37a"/><stop offset="1" stop-color="#f2a007"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#gT)" stroke="#3a403c" stroke-width="1.5"/><path d="M12 14.5v19a1.5 1.5 0 0 0 2.3 1.3l15-9.5a1.5 1.5 0 0 0 0-2.6l-15-9.5A1.5 1.5 0 0 0 12 14.5z" fill="url(#gA)"/><path d="M33.5 18a9 9 0 0 1 0 12" fill="none" stroke="#f2a007" stroke-width="2.6" stroke-linecap="round"/><path d="M38 12.5a16 16 0 0 1 0 23" fill="none" stroke="#f2a007" stroke-opacity="0.5" stroke-width="2.6" stroke-linecap="round"/></svg>
       <b>GUIDE</b>
     </a>
-    <nav class="toc" id="toc" aria-label="目次">
-      <a href="#start">画面の見かた</a>
-      <a href="#assign">音を入れる</a>
-      <a href="#play">鳴らす</a>
-      <a href="#modes">再生方法</a>
-      <a href="#mixer">音量・フェード</a>
-      <a href="#lock">ロック</a>
-      <a href="#pad">パッドの設定</a>
-      <a href="#spotify">Spotify</a>
-      <a href="#project">プロジェクト</a>
-      <a href="#prefs">表示・設定</a>
-      <a href="#admin">管理者モード</a>
-      <a href="#mobile">iPhone・オフライン</a>
-      <a href="#keys">キー操作</a>
-      <a href="#faq">Q&amp;A</a>
+    <nav class="toc" id="ja-toc" aria-label="目次">
+      <a href="#ja-start">画面の見かた</a>
+      <a href="#ja-assign">音を入れる</a>
+      <a href="#ja-play">鳴らす</a>
+      <a href="#ja-modes">再生方法</a>
+      <a href="#ja-mixer">音量・フェード</a>
+      <a href="#ja-lock">ロック</a>
+      <a href="#ja-pad">パッドの設定</a>
+      <a href="#ja-spotify">Spotify</a>
+      <a href="#ja-project">プロジェクト</a>
+      <a href="#ja-prefs">表示・設定</a>
+      <a href="#ja-admin">管理者モード</a>
+      <a href="#ja-mobile">iPhone・オフライン</a>
+      <a href="#ja-keys">キー操作</a>
+      <a href="#ja-faq">Q&amp;A</a>
     </nav>
+    <select class="langsel" data-langsel="1" aria-label="Language / 言語">
+      <option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option><option value="ko">한국어</option>
+    </select>
     <a class="openapp appLink" href="https://claude.ai/artifact/2AewRccbhyU58P1rbtovsU">アプリを開く</a>
   </div>
 </header>
 
-<main id="top">
+<main id="ja-top">
 <div class="wrap">
 
   <section class="hero">
@@ -151,7 +165,7 @@ footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe
       <p>ライブやイベントの音出しに使える、ブラウザのサンプラーです。パッドをタップするだけで、音楽も効果音もすぐ鳴らせます。このガイドは、実際の画面と操作動画で説明しています。</p>
       <div class="cta">
         <a class="btn primary appLink" href="https://claude.ai/artifact/2AewRccbhyU58P1rbtovsU">アプリを開く</a>
-        <a class="btn" href="#assign">まず音を入れてみる</a>
+        <a class="btn" href="#ja-assign">まず音を入れてみる</a>
       </div>
       <ul class="facts">
         <li><b>120</b>パッド（音楽60・効果音60）</li>
@@ -165,7 +179,7 @@ footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe
   </section>
 
   <!-- 1 -->
-  <section class="sec full" id="start">
+  <section class="sec full" id="ja-start">
     <div>
       <span class="num">01</span>
       <h2>画面の見かた</h2>
@@ -187,7 +201,7 @@ footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe
   </section>
 
   <!-- 2 -->
-  <section class="sec vid" id="assign">
+  <section class="sec vid" id="ja-assign">
     <div>
       <span class="num">02</span>
       <h2>パッドに音を入れる</h2>
@@ -220,7 +234,7 @@ footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe
   </section>
 
   <!-- 3 -->
-  <section class="sec flip vid" id="play">
+  <section class="sec flip vid" id="ja-play">
     <div>
       <span class="num">03</span>
       <h2>鳴らす・止める</h2>
@@ -257,7 +271,7 @@ footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe
   </section>
 
   <!-- 4 -->
-  <section class="sec" id="modes">
+  <section class="sec" id="ja-modes">
     <div>
       <span class="num">04</span>
       <h2>4つの再生方法</h2>
@@ -280,7 +294,7 @@ footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe
   </section>
 
   <!-- 5 -->
-  <section class="sec flip" id="mixer">
+  <section class="sec flip" id="ja-mixer">
     <div>
       <span class="num">05</span>
       <h2>音量とフェード</h2>
@@ -320,7 +334,7 @@ footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe
   </section>
 
   <!-- 6 -->
-  <section class="sec vid" id="lock">
+  <section class="sec vid" id="ja-lock">
     <div>
       <span class="num">06</span>
       <h2>音量・フェードのロック</h2>
@@ -341,7 +355,7 @@ footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe
   </section>
 
   <!-- 7 -->
-  <section class="sec flip" id="pad">
+  <section class="sec flip" id="ja-pad">
     <div>
       <span class="num">07</span>
       <h2>パッドごとの細かい設定</h2>
@@ -371,7 +385,7 @@ footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe
   </section>
 
   <!-- 8 -->
-  <section class="sec" id="spotify">
+  <section class="sec" id="ja-spotify">
     <div>
       <span class="num">08</span>
       <h2>Spotifyのパッド</h2>
@@ -394,7 +408,7 @@ footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe
   </section>
 
   <!-- 9 -->
-  <section class="sec flip vid" id="project">
+  <section class="sec flip vid" id="ja-project">
     <div>
       <span class="num">09</span>
       <h2>プロジェクトの保存と管理</h2>
@@ -433,7 +447,7 @@ footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe
   </section>
 
   <!-- 10 -->
-  <section class="sec" id="prefs">
+  <section class="sec" id="ja-prefs">
     <div>
       <span class="num">10</span>
       <h2>表示と設定、ロック</h2>
@@ -445,13 +459,14 @@ footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe
       </ul>
       <h3>設定</h3>
       <ul>
+        <li><b>Language / 言語</b>：アプリの表示言語を、日本語・English・简体中文・한국어から選びます。画面上部の「編集」と「メニュー」の間にある<b>🌐ボタン</b>、またはメニューの一番上にある<b>「Language / 言語」</b>から切り替えます。初期値は、端末やブラウザの言語に合わせて決まります。切り替えるとアプリが読み込み直され、保存したプロジェクトはそのまま残ります。</li>
         <li><b>同時発音数</b>：同時に鳴らせる音の数です。古い端末で音が途切れるときは、数を減らします。</li>
         <li><b>消音スイッチでも鳴らす</b>：iPhoneの消音スイッチがオンでも音が出るようにします。</li>
         <li><b>画面をスリープさせない</b>：演奏中に画面が消えないようにします。</li>
         <li><b>すべてのデータを消去</b>：全プロジェクトと音声を消します。元に戻せません。</li>
       </ul>
       <h3>管理者モード（編集のロック）</h3>
-      <p>PINで編集をロックできます。PINを忘れたときの解除方法も、いくつか用意されています。くわしくは、<a href="#admin">次の「管理者モード」</a>をご覧ください。</p>
+      <p>PINで編集をロックできます。PINを忘れたときの解除方法も、いくつか用意されています。くわしくは、<a href="#ja-admin">次の「管理者モード」</a>をご覧ください。</p>
     </div>
     <div class="media">
       <div class="cols">
@@ -463,7 +478,7 @@ footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe
   </section>
 
   <!-- 11 -->
-  <section class="sec" id="admin">
+  <section class="sec" id="ja-admin">
     <div>
       <span class="num">11</span>
       <h2>管理者モードとPINを忘れたとき</h2>
@@ -508,7 +523,7 @@ footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe
     </div>
   </section>
 
-  <section class="sec full" id="mobile">
+  <section class="sec full" id="ja-mobile">
     <div>
       <span class="num">12</span>
       <h2>iPhone・オフラインで使うコツ</h2>
@@ -524,7 +539,7 @@ footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe
   </section>
 
   <!-- 12 -->
-  <section class="sec full" id="keys">
+  <section class="sec full" id="ja-keys">
     <div>
       <span class="num">13</span>
       <h2>キーボードで操作する</h2>
@@ -539,11 +554,11 @@ footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe
   </section>
 
   <!-- FAQ -->
-  <section class="sec full" id="faq">
+  <section class="sec full" id="ja-faq">
     <div>
       <span class="num">14</span>
       <h2>よくある質問</h2>
-      <details><summary>PINを忘れました</summary><p>ロック中の「管理者モード」の画面で「PINを忘れた場合」を押してください。秘密の質問・パスワード・パターン・生体認証・復旧コードのうち、設定してあるものが使えます。どれもないときは、24時間待つ方法で解除できます。プロジェクトは消えません。くわしくは<a href="#admin">管理者モード</a>をご覧ください。</p></details>
+      <details><summary>PINを忘れました</summary><p>ロック中の「管理者モード」の画面で「PINを忘れた場合」を押してください。秘密の質問・パスワード・パターン・生体認証・復旧コードのうち、設定してあるものが使えます。どれもないときは、24時間待つ方法で解除できます。プロジェクトは消えません。くわしくは<a href="#ja-admin">管理者モード</a>をご覧ください。</p></details>
       <details><summary>音が鳴りません</summary><p>最初に画面を1回タップして、もう一度パッドを押してください。それでも鳴らないときは、「音 OFF」になっていないか、マスターや音量のスライダーが0になっていないか、端末の音量が下がっていないかを確認してください。iPhoneは、消音スイッチと、設定の「消音スイッチでも鳴らす」も確認してください。</p></details>
       <details><summary>ブラウザを閉じたら、パッドの中身は消えますか？</summary><p>消えません。自動で保存されていて、次に開いたときも残っています。ただし、プライベートブラウズの場合や、ブラウザのデータを消した場合は消えます。</p></details>
       <details><summary>他のスマホやパソコンでも同じパッドを使いたい</summary><p>メニューの「ファイルに書き出す」でファイルを作り、別の端末で「ファイルから読み込む」を使ってください。音も一緒に移せます。</p></details>
@@ -559,37 +574,1440 @@ footer { border-top: 1px solid var(--edge); padding: 34px 0 calc(40px + env(safe
 
 <footer>
   <div class="wrap">
-    <p><a class="appLink" href="https://claude.ai/artifact/2AewRccbhyU58P1rbtovsU">Play on Sound を開く</a>　／　<a href="#top">ページの先頭へ</a></p>
+    <p><a class="appLink" href="https://claude.ai/artifact/2AewRccbhyU58P1rbtovsU">Play on Sound を開く</a>　／　<a href="#ja-top">ページの先頭へ</a></p>
     <p>Play on Sound 使い方ガイド</p>
   </div>
 </footer>
 
+
+
+
+</div>
+<div class="langpage" data-lang="en" data-title="Play on Sound User Guide" hidden>
+
+
+
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#en-top" aria-label="Back to top">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="en-gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c322e"/><stop offset="1" stop-color="#111412"/></linearGradient><linearGradient id="en-gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd37a"/><stop offset="1" stop-color="#f2a007"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#gT)" stroke="#3a403c" stroke-width="1.5"/><path d="M12 14.5v19a1.5 1.5 0 0 0 2.3 1.3l15-9.5a1.5 1.5 0 0 0 0-2.6l-15-9.5A1.5 1.5 0 0 0 12 14.5z" fill="url(#gA)"/><path d="M33.5 18a9 9 0 0 1 0 12" fill="none" stroke="#f2a007" stroke-width="2.6" stroke-linecap="round"/><path d="M38 12.5a16 16 0 0 1 0 23" fill="none" stroke="#f2a007" stroke-opacity="0.5" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <b>GUIDE</b>
+    </a>
+    <nav class="toc" id="en-toc" aria-label="Contents">
+      <a href="#en-start">Screen tour</a>
+      <a href="#en-assign">Add sounds</a>
+      <a href="#en-play">Play</a>
+      <a href="#en-modes">Play modes</a>
+      <a href="#en-mixer">Volume &amp; fade</a>
+      <a href="#en-lock">Lock</a>
+      <a href="#en-pad">Pad settings</a>
+      <a href="#en-spotify">Spotify</a>
+      <a href="#en-project">Projects</a>
+      <a href="#en-prefs">Display &amp; settings</a>
+      <a href="#en-admin">Admin mode</a>
+      <a href="#en-mobile">iPhone &amp; offline</a>
+      <a href="#en-keys">Keyboard</a>
+      <a href="#en-faq">Q&amp;A</a>
+    </nav>
+    <select class="langsel" data-langsel="1" aria-label="Language / 言語">
+      <option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option><option value="ko">한국어</option>
+    </select>
+    <a class="openapp appLink" href="https://claude.ai/artifact/2AewRccbhyU58P1rbtovsU">Open the app</a>
+  </div>
+</header>
+
+<main id="en-top">
+<div class="wrap">
+
+  <section class="hero">
+    <div>
+      <h1><span>Play on Sound</span><br>User Guide</h1>
+      <p>A browser-based sampler for live shows and events. Just tap a pad to play music or sound effects right away. This guide explains everything with real screenshots and demo videos.</p>
+      <div class="cta">
+        <a class="btn primary appLink" href="https://claude.ai/artifact/2AewRccbhyU58P1rbtovsU">Open the app</a>
+        <a class="btn" href="#en-assign">Add your first sound</a>
+      </div>
+      <ul class="facts">
+        <li><b>120</b>pads (60 music, 60 sound effects)</li>
+        <li><b>4</b>play modes</li>
+        <li><b>Free</b>no install needed, works offline</li>
+      </ul>
+    </div>
+    <div>
+      <div class="phone"><img src="img-en/home.webp" width="780" height="1688" alt="The Play on Sound home screen, with music and sound effect pads laid out" loading="eager"></div>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section class="sec full" id="en-start">
+    <div>
+      <span class="num">01</span>
+      <h2>Screen tour</h2>
+      <p class="lead">When you open the app, you will see, from the top: the control buttons, the mixer, the music pads, and the sound effect pads.</p>
+      <ol class="legend">
+        <li><i>1</i><span><b>Header</b>  The project name is on the left. The &ldquo;Edit&rdquo; and &ldquo;Menu&rdquo; buttons are on the right.</span></li>
+        <li><i>2</i><span><b>Display window (green frame)</b>  Shows the name, file name, and play mode of the pad you touched last.</span></li>
+        <li><i>3</i><span><b>Mixer</b>  Adjust the master, music, and sound effects volumes, plus the fade time.</span></li>
+        <li><i>4</i><span><b>MUSIC</b>  This is where you put background music and songs. There are 5 banks of 12 pads each.</span></li>
+        <li><i>5</i><span><b>SOUND EFFECTS</b>  This is where you put short sounds such as applause or buzzers. It also has 5 banks of 12 pads.</span></li>
+      </ol>
+      <div class="tip">A &ldquo;bank&rdquo; is like a page of pads. Switch between BANK 1 to 5 to see a different set of 12 pads. In total, you can place 60 music pads and 60 sound effect pads.</div>
+      <h3>Works in landscape too</h3>
+      <p>Turn your phone sideways and the pads spread out wide. This is handy when you place your phone on a table on stage.</p>
+      <h3>Landscape example</h3>
+      <div class="phone wide"><img src="img-en/landscape.webp" width="1688" height="780" alt="Landscape view, with the pads arranged in 6 columns" loading="lazy"></div>
+      <p class="cap">In landscape, the pads are arranged in 6 columns.</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="sec vid" id="en-assign">
+    <div>
+      <span class="num">02</span>
+      <h2>Add sounds to pads</h2>
+      <p class="lead">At first, every pad is empty. Turn on &ldquo;Edit&rdquo; and add your sound files one by one.</p>
+      <ol class="steps">
+        <li>Tap <b>&ldquo;Edit&rdquo;</b> at the top right to turn it on. Dotted outlines appear around the pads.</li>
+        <li><b>Tap the pad</b> you want to put a sound on. The settings window opens.</li>
+        <li>Tap <b>&ldquo;Choose file&rdquo;</b> and pick an audio file from your phone or computer.</li>
+        <li>Give it a <b>display name</b> (for example: Opening). This is the name shown on the pad.</li>
+        <li>Pick a <b>color</b> you like. It makes pads easier to tell apart during the show.</li>
+        <li>Tap <b>&ldquo;Done&rdquo;</b>. Tap &ldquo;Edit&rdquo; again to turn it off, and you are ready to play.</li>
+      </ol>
+      <div class="tip">On a computer, you can also <b>drag and drop a file onto a pad</b>.</div>
+      <div class="warn">Each file can be up to 25 MB. If a long song will not load, shorten it with an audio editing app. Long audio uses a lot of your phone&#39;s memory.</div>
+      <p><b>To remove a sound:</b> in the pad settings window, tap &ldquo;Remove audio / link&rdquo;. The name, color, and all settings also go back to their starting state.</p>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/assign.mp4" poster="video/assign.webp" muted loop playsinline controls preload="metadata" aria-label="Video: adding a sound to a pad"></video></div>
+      <p class="vnote">🔊 The video starts muted. To hear the sound, tap the speaker icon at the bottom right of the video.</p>
+      <p class="cap">Edit → tap a pad → choose file → name → color → Done</p>
+    </div>
+  </section>
+
+  <section class="sec full">
+    <div>
+      <h3 style="margin-top:0">The settings window (when you tap a pad)</h3>
+      <div class="phone"><img src="img-en/dialog.webp" width="780" height="1688" alt="The pad settings window" loading="lazy"></div>
+      <p class="cap">In this window you set the file, display name, Spotify, play mode, loop, color, volume, and more.</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="sec flip vid" id="en-play">
+    <div>
+      <span class="num">03</span>
+      <h2>Play and stop</h2>
+      <p class="lead">With &ldquo;Edit&rdquo; turned off, just tap a pad to play it.</p>
+      <ul>
+        <li>A playing pad is shown by a <b>white frame</b> and a <b>progress bar</b>.</li>
+        <li>When a <b>red dot</b> appears on a bank heading, something in that bank is playing. You can tell even while viewing another bank.</li>
+        <li>A &ldquo;Toggle&rdquo; pad stops when you tap it again.</li>
+      </ul>
+      <h3>Stop buttons</h3>
+      <table>
+        <tr><th>Button</th><th>What it does</th></tr>
+        <tr><td>Stop all</td><td>Stops every sound that is playing.</td></tr>
+        <tr><td>Stop music</td><td>Stops only the music pads.</td></tr>
+        <tr><td>Stop sound effects</td><td>Stops only the sound effect pads.</td></tr>
+        <tr><td>Fade stop</td><td>Slowly lowers the volume while stopping everything.</td></tr>
+        <tr><td>Sound ON / OFF</td><td>Each tap switches all sound on or off.</td></tr>
+      </table>
+      <div class="tip">You can set how each pad plays, one pad at a time. See &ldquo;Play modes&rdquo; next.</div>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/play.mp4" poster="video/play.webp" muted loop playsinline controls preload="metadata" aria-label="Video: playing pads"></video></div>
+      <p class="vnote">🔊 The video starts muted. To hear the sound, tap the speaker icon at the bottom right of the video.</p>
+      <p class="cap">Play background music and crossfade to the next song. Sound effects can be layered on top.</p>
+    </div>
+  </section>
+
+  <section class="sec full">
+    <div>
+      <h3 style="margin-top:0">The screen while playing</h3>
+      <div class="phone"><img src="img-en/playing.webp" width="780" height="1688" alt="A screen with a pad playing, showing a white frame and a progress bar" loading="lazy"></div>
+      <p class="cap">A playing pad is surrounded by a white frame, with a progress bar below it.</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="sec" id="en-modes">
+    <div>
+      <span class="num">04</span>
+      <h2>4 play modes</h2>
+      <p class="lead">You can choose how each pad plays. Change it with &ldquo;Play mode&rdquo; in the pad settings window.</p>
+      <table>
+        <tr><th>Play mode</th><th>What happens</th><th>Good for</th></tr>
+        <tr><td>Unlimited (Layered)</td><td>Each tap plays the sound again, layered on top.</td><td>Applause, cheers, short sound effects</td></tr>
+        <tr><td>Drum (restarts on each press)</td><td>Each tap stops the previous sound and plays it again from the start.</td><td>Drums, rhythms, sounds you tap repeatedly</td></tr>
+        <tr><td>Toggle (press to play / stop)</td><td>Tap to play, tap again to stop.</td><td>Background music, songs</td></tr>
+        <tr><td>While held</td><td>Plays only while your finger is on the pad, and stops when you let go.</td><td>Buzzers, alert sounds</td></tr>
+      </table>
+      <h3>Loop (repeat)</h3>
+      <p>Check &ldquo;Loop&rdquo; and the sound goes back to the start when it reaches the end, and plays again and again. Handy for background music.</p>
+      <div class="tip">By default, music pads use &ldquo;Toggle (press to play / stop)&rdquo; and sound effect pads use &ldquo;Unlimited (Layered)&rdquo;.</div>
+    </div>
+    <div class="media">
+      <div class="phone"><img src="img-en/dialog.webp" width="780" height="1688" alt="The settings window, including the play mode selector" loading="lazy"></div>
+      <p class="cap">&ldquo;Play mode&rdquo; and &ldquo;Loop&rdquo; are in this window.</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="sec flip" id="en-mixer">
+    <div>
+      <span class="num">05</span>
+      <h2>Volume and fade</h2>
+      <p class="lead">Use the mixer at the top of the screen to set the overall sound.</p>
+      <table>
+        <tr><th>Item</th><th>What it does</th></tr>
+        <tr><td>Master</td><td>The overall volume. It starts at 100%.</td></tr>
+        <tr><td>Music volume</td><td>The volume of the music pads only.</td></tr>
+        <tr><td>Sound effects volume</td><td>The volume of the sound effect pads only.</td></tr>
+        <tr><td>Fade time</td><td>How long (in seconds) the sound takes to change gradually when you stop or switch.</td></tr>
+        <tr><td>Crossfade</td><td>When on, playing the next song makes the previous song fade out while overlapping.</td></tr>
+      </table>
+      <h3>How to use crossfade</h3>
+      <ol class="steps">
+        <li>Tap the <b>Crossfade</b> button under &ldquo;MUSIC&rdquo; to turn it on.</li>
+        <li>Set the <b>fade time</b> to about 2 seconds.</li>
+        <li>While a song is playing, tap a different song&#39;s pad.</li>
+      </ol>
+      <h3>Overall equalizer (with ON/OFF switch)</h3>
+      <p>You can adjust the sound quality of the whole app (bass, treble, and so on). For people who do not need it, there is an <b>ON/OFF switch</b>. When it is OFF, the sound does not change.</p>
+      <ol class="steps">
+        <li>Open <b>&ldquo;Equalizer&rdquo;</b> in the menu.</li>
+        <li>Turn the switch at the top <b>ON</b>.</li>
+        <li>Drag the vertical bars with your finger to adjust them. You can move each of the <b>9 bands</b> (63 Hz, 125 Hz, 250 Hz, 500 Hz, 1 kHz, 2 kHz, 4 kHz, 8 kHz, and 16 kHz) from −10 to +10 dB.</li>
+        <li>If you are not sure, tap a <b>preset</b> (Balanced, Bass Boost, Smooth, Dynamic, Clear, or Treble Boost). If you move the bars yourself, it becomes &ldquo;Custom&rdquo;.</li>
+        <li>Use the 3 switches below to turn <b>UHQ Upscaler</b> (crisper highs), <b>Concert Hall</b> (a hall-like reverb), and <b>Spatial Audio</b> (spreads the sound left and right; a Dolby Atmos-like spread, not genuine Dolby processing) ON or OFF.</li>
+        <li>To keep settings you like, type a name and tap <b>&ldquo;Save current settings&rdquo;</b> to store them in <b>My presets</b> (up to 12). The bar heights and the 3 switches are saved together, and you can tap one to recall it. Tap &ldquo;Delete&rdquo; twice to remove a preset.</li>
+      </ol>
+      <div class="tip">This equalizer affects all of your music and sound effects. To adjust the sound of just one pad, use &ldquo;Equalizer&rdquo; (Low, Mid, High) in the pad settings. Your settings are saved in this browser.</div>
+      <div class="tip">Adjust your phone&#39;s overall volume with its volume buttons. A web page cannot read or change your phone&#39;s volume, so we recommend leaving the master at 100% and setting the level with your device&#39;s volume.</div>
+    </div>
+    <div class="media">
+      <div class="phone"><img src="img-en/home.webp" width="780" height="1688" alt="The home screen. The mixer is at the top" loading="lazy"></div>
+      <p class="cap">The mixer is at the top of the screen.</p>
+      <div class="cols" style="margin-top:26px"><figure><div class="phone"><img src="img-en/menu-eq.webp" width="780" height="1688" alt="The equalizer screen: the ON/OFF switch, 9 vertical bars, and presets" loading="lazy"></div><p class="cap">Menu → Equalizer</p></figure><figure><div class="phone"><img src="img-en/menu-eq2.webp" width="780" height="1688" alt="The 3 effect switches and My presets" loading="lazy"></div><p class="cap">Switches and My presets</p></figure></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="sec vid" id="en-lock">
+    <div>
+      <span class="num">06</span>
+      <h2>Locking volume and fade</h2>
+      <p class="lead">This keeps the volume from changing if you accidentally touch a slider during the show.</p>
+      <ul>
+        <li>Tap the <b>lock button</b> to the right of a slider to fix that slider in place. Tap it again to unlock.</li>
+        <li>The <b>Lock all</b> button locks all 4 at once. Tap it again to unlock everything.</li>
+        <li><b>When you lock the master</b>, the other sliders (music and sound effects volume) cannot be touched either, except for fade time.</li>
+      </ul>
+      <div class="tip">Even when locked, you can still play pads. &ldquo;Stop all&rdquo; and &ldquo;Sound ON / OFF&rdquo; also work as usual.</div>
+      <p>The lock state is saved for each project.</p>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/lock.mp4" poster="video/lock.webp" muted loop playsinline controls preload="metadata" aria-label="Video: locking the sliders"></video></div>
+      <p class="vnote">🔊 The video starts muted. To hear the sound, tap the speaker icon at the bottom right of the video.</p>
+      <p class="cap">When you lock the master, the volume sliders stop moving.</p>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="sec flip" id="en-pad">
+    <div>
+      <span class="num">07</span>
+      <h2>Detailed settings for each pad</h2>
+      <p class="lead">In the pad settings window, you can fine-tune how each pad sounds.</p>
+      <table>
+        <tr><th>Item</th><th>What it does</th></tr>
+        <tr><td>Max volume</td><td>The volume of this pad. Lower it if it is too loud compared to other sounds.</td></tr>
+        <tr><td>Balance</td><td>How the sound is split between left and right. Center is the standard.</td></tr>
+        <tr><td>Position</td><td>The start position (in seconds) when you want to begin partway through a sound.</td></tr>
+        <tr><td>Fade in</td><td>How long the sound takes to gradually get louder when it starts.</td></tr>
+        <tr><td>Fade out</td><td>How long the sound takes to gradually get quieter when it stops.</td></tr>
+        <tr><td>Equalizer</td><td>Shape the tone with 3 bands: Low, Mid, and High (adjust within the ± range).</td></tr>
+      </table>
+      <h3>Buttons at the bottom of the window</h3>
+      <table>
+        <tr><td>Preview</td><td>Plays the sound with the current settings so you can check it before you finish.</td></tr>
+        <tr><td>Copy / Paste</td><td>Copies the settings to another pad. Handy when you make many pads with the same settings.</td></tr>
+        <tr><td>Reset settings</td><td>Returns volume, fades, and so on to their defaults. The sound, name, and color stay.</td></tr>
+        <tr><td>Remove audio / link</td><td>Empties the pad. The name, color, and all settings also go back to their starting state.</td></tr>
+      </table>
+      <div class="tip">The moment you turn &ldquo;Edit&rdquo; on, any sound that is playing stops automatically. Sound will not keep playing while you change settings.</div>
+    </div>
+    <div class="media">
+      <div class="phone"><img src="img-en/dialog-eq.webp" width="780" height="1688" alt="The settings window with the equalizer open" loading="lazy"></div>
+      <p class="cap">Open &ldquo;Equalizer&rdquo; to see the Low, Mid, and High sliders.</p>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="sec" id="en-spotify">
+    <div>
+      <span class="num">08</span>
+      <h2>Spotify pads</h2>
+      <p class="lead">Paste a Spotify URL to make a pad that opens a song, album, or playlist.</p>
+      <ol class="steps">
+        <li>In the Spotify app, choose <b>&ldquo;Share&rdquo; → &ldquo;Copy link&rdquo;</b> for a song or playlist.</li>
+        <li>Turn &ldquo;Edit&rdquo; on and tap a pad.</li>
+        <li>Paste the copied URL into the <b>Spotify</b> field.</li>
+        <li>Give it a name and color, then tap &ldquo;Done&rdquo;.</li>
+      </ol>
+      <p>The pad gets a <b>SPOTIFY</b> mark on top. Tap it and the Spotify app (or web player) opens.</p>
+      <div class="warn">Spotify audio plays on Spotify&#39;s side. You cannot apply fade, equalizer, loop, and similar effects to it in this app (Spotify does not allow it).</div>
+    </div>
+    <div class="media">
+      <div class="cols">
+        <figure><div class="phone"><img src="img-en/dialog-spotify.webp" width="780" height="1688" alt="The settings window with a Spotify URL entered" loading="lazy"></div><p class="cap">Paste the URL</p></figure>
+        <figure><div class="phone"><img src="img-en/spotify-pad.webp" width="780" height="1688" alt="A pad with the SPOTIFY mark" loading="lazy"></div><p class="cap">The mark appears</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="sec flip vid" id="en-project">
+    <div>
+      <span class="num">09</span>
+      <h2>Saving and managing projects</h2>
+      <p class="lead">You can save the contents of your pads as a project, as many as you like. It is handy to keep a separate one for each show or event.</p>
+      <p>Changes are <b>saved automatically</b> every time. Even if you forget to press save, you will be fine.</p>
+      <p>From <b>&ldquo;Menu&rdquo;</b> at the top right, you can do the following.</p>
+      <table>
+        <tr><th>Menu</th><th>What it does</th></tr>
+        <tr><td>New</td><td>Creates an empty project and switches to it.</td></tr>
+        <tr><td>Open</td><td>Choose from your list of saved projects and open one.</td></tr>
+        <tr><td>Save</td><td>Saves the current state right now.</td></tr>
+        <tr><td>Save as</td><td>Duplicates the project, audio included, and saves it under a different name.</td></tr>
+        <tr><td>Rename project</td><td>Changes the name of the current project. Pad settings and audio stay as they are.</td></tr>
+        <tr><td>Delete</td><td>Deletes the project you choose. This cannot be undone.</td></tr>
+        <tr><td>Export to file</td><td>Turns the project, sounds and all, into a single file. Use it for backups or for moving to another device. The file name will be &ldquo;project name-play on sound&rdquo;.</td></tr>
+        <tr><td>Import from file</td><td>Opens an exported file as a new project.</td></tr>
+      </table>
+      <div class="tip">Your data is stored inside your browser. Before you switch devices or clear your browser data, save it first with &ldquo;Export to file&rdquo;.</div>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/project.mp4" poster="video/project.webp" muted loop playsinline controls preload="metadata" aria-label="Video: saving and switching projects"></video></div>
+      <p class="vnote">🔊 The video starts muted. To hear the sound, tap the speaker icon at the bottom right of the video.</p>
+      <p class="cap">Save as → New → switch with Open</p>
+    </div>
+  </section>
+
+  <section class="sec full">
+    <div>
+      <h3 style="margin-top:0">The menu screens</h3>
+      <div class="cols">
+        <figure><div class="phone"><img src="img-en/menu.webp" width="780" height="1688" alt="The menu list" loading="lazy"></div><p class="cap">Menu</p></figure>
+        <figure><div class="phone"><img src="img-en/menu-open.webp" width="780" height="1688" alt="The list of projects" loading="lazy"></div><p class="cap">Open</p></figure>
+        <figure><div class="phone"><img src="img-en/menu-saveas.webp" width="780" height="1688" alt="The Save as screen" loading="lazy"></div><p class="cap">Save as</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="sec" id="en-prefs">
+    <div>
+      <span class="num">10</span>
+      <h2>Display, settings, and lock</h2>
+      <h3>Display</h3>
+      <ul>
+        <li><b>Key labels</b>: Choose whether to show keyboard key names on the pads. &ldquo;Auto&rdquo; shows them only when a keyboard is available.</li>
+        <li><b>Progress bar</b>: Choose whether to show the position bar under each pad.</li>
+        <li><b>Pad height</b>: Choose the pad height from &ldquo;Low, Standard, High&rdquo;.</li>
+      </ul>
+      <h3>Settings</h3>
+      <ul>
+        <li><b>Language / 言語</b>: Choose the app's display language from 日本語, English, 简体中文, or 한국어. Switch it with the <b>🌐 button</b> at the top of the screen (between “Edit” and “Menu”) or with <b>“Language / 言語”</b> at the very top of the menu. The starting language follows your device or browser language. When you switch, the app reloads, and your saved projects stay as they are.</li>
+        <li><b>Polyphony</b>: The number of sounds that can play at once. If sound cuts out on an older device, lower the number.</li>
+        <li><b>Play even when silent switch is on</b>: Lets sound play even when your iPhone&#39;s silent switch is on.</li>
+        <li><b>Keep screen awake</b>: Keeps the screen from turning off while you play.</li>
+        <li><b>Erase all data</b>: Deletes all projects and audio. This cannot be undone.</li>
+      </ul>
+      <h3>Admin mode (editing lock)</h3>
+      <p>You can lock editing with a PIN. There are also several ways to unlock if you forget your PIN. For details, see <a href="#en-admin">&ldquo;Admin mode&rdquo; next</a>.</p>
+    </div>
+    <div class="media">
+      <div class="cols">
+        <figure><div class="phone"><img src="img-en/menu-display.webp" width="780" height="1688" alt="The display settings screen" loading="lazy"></div><p class="cap">Display</p></figure>
+        <figure><div class="phone"><img src="img-en/menu-settings.webp" width="780" height="1688" alt="The settings screen" loading="lazy"></div><p class="cap">Settings</p></figure>
+      </div>
+      <div class="cols" style="margin-top:26px"><figure><div class="phone"><img src="img-en/menu-admin.webp" width="780" height="1688" alt="The Admin mode settings screen" loading="lazy"></div><p class="cap">Admin mode (first setup)</p></figure></div>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="sec" id="en-admin">
+    <div>
+      <span class="num">11</span>
+      <h2>Admin mode and forgetting your PIN</h2>
+      <p class="lead">Once you set a PIN, you can lock editing and more. Use it when you let someone else run the stage, or when you want to avoid mistakes during the show.</p>
+      <h3>Turning on the lock</h3>
+      <ol class="steps">
+        <li>Open <b>&ldquo;Admin mode&rdquo;</b> in the menu.</li>
+        <li>Enter a <b>PIN</b> of 4 to 8 digits. Enter the same one again to confirm.</li>
+        <li>Under <b>&ldquo;Recovery methods if you forget your PIN (optional)&rdquo;</b>, set up the ones you want. The screen is long, so scroll down.</li>
+        <li>Tap <b>&ldquo;Enable lock&rdquo;</b>.</li>
+        <li>A <b>recovery code</b> appears on the screen. Be sure to write it down, then tap &ldquo;I&#39;ve written it down&rdquo;.</li>
+        <li>Tap <b>&ldquo;Lock now&rdquo;</b> in the menu to lock.</li>
+      </ol>
+      <p><b>What you cannot do while locked:</b> editing, Spotify search, creating a new project, Save as, renaming a project, deleting, and importing from a file.<br><b>What you can still do while locked:</b> play, adjust volume, open projects, and export to a file.</p>
+      <h3>Unlocking</h3>
+      <p>In &ldquo;Admin mode&rdquo; in the menu, enter your PIN and tap &ldquo;Unlock&rdquo;.</p>
+      <h3>If you forget your PIN</h3>
+      <p>On the &ldquo;Admin mode&rdquo; screen while locked, tap <b>&ldquo;If you forget your PIN&rdquo;</b>. The methods you have set up are listed, and any one of them can unlock it. Your projects will not be erased.</p>
+      <div class="tscroll"><table>
+        <tr><th>Method</th><th>How it works</th><th>Notes</th></tr>
+        <tr><td>Secret question</td><td>Choose a question (or write your own) and decide the answer in advance. Answer it to unlock. Differences between hiragana and katakana, upper and lower case, and spaces are ignored.</td><td>After 5 wrong answers, you cannot answer for 10 minutes</td></tr>
+        <tr><td>Password</td><td>Choose a password of 4 to 32 characters. When setting it up, you enter it twice to confirm.</td><td>After 5 wrong answers, you cannot answer for 10 minutes</td></tr>
+        <tr><td>Pattern</td><td>Trace at least 4 dots on a 3×3 grid to set it. You enter it twice to confirm. You can trace with your finger or tap the dots in order.</td><td>After 5 wrong answers, you cannot answer for 10 minutes</td></tr>
+        <tr><td>Biometrics</td><td>Verify it is you with your device&#39;s fingerprint or face recognition (or screen lock) to unlock.</td><td>Requires a page opened over HTTPS and a supported device. It works only on the device and browser you registered. It does not work in the app on claude.ai</td></tr>
+        <tr><td>Recovery code</td><td>A code in the form &ldquo;XXXXX-XXXXX&rdquo; that is shown only once, when you set the PIN. Enter it to unlock.</td><td>Write it down on paper or similar. It cannot be shown again, but you can issue a new one while the lock is unlocked</td></tr>
+        <tr><td>Wait 24 hours</td><td>The last resort if none of the methods work. Tap &ldquo;Request unlock&rdquo;, and you can unlock after 24 hours.</td><td>If you remember your PIN and enter it during the wait, the request is canceled automatically</td></tr>
+      </table></div>
+      <p>After unlocking, set a new PIN if you need one.</p>
+      <h3>Setting or changing recovery methods later</h3>
+      <p>While unlocked, open &ldquo;Admin mode&rdquo; in the menu. You can set, change, or delete &ldquo;Secret question&rdquo;, &ldquo;Password&rdquo;, &ldquo;Pattern&rdquo;, &ldquo;Biometrics&rdquo;, and &ldquo;Issue a new recovery code&rdquo;.</p>
+      <div class="warn">This Admin mode is a simple lock that works only inside your browser. It is meant to prevent accidental changes, not to strongly protect against other people. Avoid PINs that are easy to guess, such as birthdays, and choose a secret question answer that no one else knows.</div>
+    </div>
+    <div class="media">
+      <div class="cols">
+        <figure><div class="phone"><img src="img-en/admin-setup.webp" width="780" height="1688" alt="The first setup screen of Admin mode" loading="lazy"></div><p class="cap">PIN (enter it again to confirm)</p></figure>
+        <figure><div class="phone"><img src="img-en/admin-setup-pw.webp" width="780" height="1688" alt="The password setup field" loading="lazy"></div><p class="cap">Password</p></figure>
+        <figure><div class="phone"><img src="img-en/admin-setup-pat.webp" width="780" height="1688" alt="The 3×3 pattern setup field" loading="lazy"></div><p class="cap">3×3 pattern</p></figure>
+        <figure><div class="phone"><img src="img-en/admin-code.webp" width="780" height="1688" alt="The recovery code display" loading="lazy"></div><p class="cap">The recovery code is shown only once</p></figure>
+        <figure><div class="phone"><img src="img-en/admin-unlocked.webp" width="780" height="1688" alt="Admin mode while unlocked" loading="lazy"></div><p class="cap">The unlocked screen</p></figure>
+        <figure><div class="phone"><img src="img-en/admin-forgot.webp" width="780" height="1688" alt="The screen for when you forget your PIN" loading="lazy"></div><p class="cap">If you forget your PIN</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec full" id="en-mobile">
+    <div>
+      <span class="num">12</span>
+      <h2>Tips for iPhone and offline use</h2>
+      <ol class="steps">
+        <li><b>Sound becomes available after your first tap.</b> If nothing plays, tap again.</li>
+        <li>Sound may not play when the <b>silent switch</b> is on. Open &ldquo;Settings&rdquo; in the menu and turn on &ldquo;Play even when silent switch is on&rdquo;.</li>
+        <li><b>Add it to your Home Screen</b> to use it full screen like an app. On iPhone, tap &ldquo;Add to Home Screen&rdquo; from Safari&#39;s share button. On Android, use &ldquo;Install app&rdquo; or &ldquo;Add to Home screen&rdquo; from the browser menu.</li>
+        <li><b>Offline</b>: With the GitHub published version, once you have opened it, you can open it and play even without a connection.</li>
+        <li><b>Long audio</b> uses a lot of memory. We recommend files of a few minutes or less.</li>
+      </ol>
+      <div class="warn">If you do not open the page for a long time, iPhone Safari may erase the saved data. Back up important projects regularly with &ldquo;Export to file&rdquo;.</div>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="sec full" id="en-keys">
+    <div>
+      <span class="num">13</span>
+      <h2>Using the keyboard</h2>
+      <p class="lead">On a computer, you can also play pads with the keyboard. The 12 pads of the bank on screen are assigned to keys.</p>
+      <div class="tscroll"><table>
+        <tr><th>Pad</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
+        <tr><td>Music</td><td><kbd>1</kbd></td><td><kbd>2</kbd></td><td><kbd>3</kbd></td><td><kbd>4</kbd></td><td><kbd>Q</kbd></td><td><kbd>W</kbd></td><td><kbd>E</kbd></td><td><kbd>R</kbd></td><td><kbd>A</kbd></td><td><kbd>S</kbd></td><td><kbd>D</kbd></td><td><kbd>F</kbd></td></tr>
+        <tr><td>Sound effects</td><td><kbd>7</kbd></td><td><kbd>8</kbd></td><td><kbd>9</kbd></td><td><kbd>0</kbd></td><td><kbd>U</kbd></td><td><kbd>I</kbd></td><td><kbd>O</kbd></td><td><kbd>P</kbd></td><td><kbd>J</kbd></td><td><kbd>K</kbd></td><td><kbd>L</kbd></td><td><kbd>;</kbd></td></tr>
+      </table></div>
+      <p>Press the <kbd>Esc</kbd> key to stop all sounds.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec full" id="en-faq">
+    <div>
+      <span class="num">14</span>
+      <h2>Frequently asked questions</h2>
+      <details><summary>I forgot my PIN</summary><p>On the &ldquo;Admin mode&rdquo; screen while locked, tap &ldquo;If you forget your PIN&rdquo;. You can use whichever you have set up: secret question, password, pattern, biometrics, or recovery code. If you have none of them, you can unlock by waiting 24 hours. Your projects will not be erased. For details, see <a href="#en-admin">Admin mode</a>.</p></details>
+      <details><summary>No sound comes out</summary><p>Tap the screen once, then press the pad again. If it still does not play, check that sound is not &ldquo;Sound OFF&rdquo;, that the master and volume sliders are not at 0, and that your device volume is not turned down. On iPhone, also check the silent switch and &ldquo;Play even when silent switch is on&rdquo; in Settings.</p></details>
+      <details><summary>If I close the browser, will my pads be erased?</summary><p>No. They are saved automatically and will still be there the next time you open it. However, they will be erased if you use private browsing or if you clear your browser data.</p></details>
+      <details><summary>I want to use the same pads on another phone or computer</summary><p>Create a file with &ldquo;Export to file&rdquo; in the menu, then use &ldquo;Import from file&rdquo; on the other device. The sounds move along with it.</p></details>
+      <details><summary>What kinds of audio files can I use?</summary><p>You can use any audio file your browser can play (MP3, WAV, M4A, and so on). Each file can be up to 25 MB.</p></details>
+      <details><summary>Can I apply fade or loop to Spotify songs?</summary><p>No. Spotify audio is played on Spotify&#39;s side, so this app cannot process it. For songs that need fade or loop, put your own audio files on the pads.</p></details>
+      <details><summary>I deleted a pad by mistake</summary><p>There is no undo. For important projects, it is a good idea to back them up in advance with &ldquo;Save as&rdquo; or &ldquo;Export to file&rdquo;.</p></details>
+      <details><summary>I do not want to make mistakes during the show</summary><p>Keep &ldquo;Edit&rdquo; turned off, and tapping a pad only plays it. For extra peace of mind, use &ldquo;Lock all&rdquo; for the sliders, or the editing lock in &ldquo;Admin mode&rdquo;.</p></details>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a class="appLink" href="https://claude.ai/artifact/2AewRccbhyU58P1rbtovsU">Open Play on Sound</a> &nbsp;/&nbsp; <a href="#en-top">Back to top</a></p>
+    <p>Play on Sound User Guide</p>
+  </div>
+</footer>
+
+
+
+
+</div>
+<div class="langpage" data-lang="zh" data-title="Play on Sound 使用指南" hidden>
+
+
+
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#zh-top" aria-label="回到页面顶部">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="zh-gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c322e"/><stop offset="1" stop-color="#111412"/></linearGradient><linearGradient id="zh-gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd37a"/><stop offset="1" stop-color="#f2a007"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#gT)" stroke="#3a403c" stroke-width="1.5"/><path d="M12 14.5v19a1.5 1.5 0 0 0 2.3 1.3l15-9.5a1.5 1.5 0 0 0 0-2.6l-15-9.5A1.5 1.5 0 0 0 12 14.5z" fill="url(#gA)"/><path d="M33.5 18a9 9 0 0 1 0 12" fill="none" stroke="#f2a007" stroke-width="2.6" stroke-linecap="round"/><path d="M38 12.5a16 16 0 0 1 0 23" fill="none" stroke="#f2a007" stroke-opacity="0.5" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <b>GUIDE</b>
+    </a>
+    <nav class="toc" id="zh-toc" aria-label="目录">
+      <a href="#zh-start">认识界面</a>
+      <a href="#zh-assign">导入声音</a>
+      <a href="#zh-play">播放</a>
+      <a href="#zh-modes">播放方式</a>
+      <a href="#zh-mixer">音量·淡入淡出</a>
+      <a href="#zh-lock">锁定</a>
+      <a href="#zh-pad">音板设置</a>
+      <a href="#zh-spotify">Spotify</a>
+      <a href="#zh-project">项目</a>
+      <a href="#zh-prefs">显示·设置</a>
+      <a href="#zh-admin">管理员模式</a>
+      <a href="#zh-mobile">iPhone·离线</a>
+      <a href="#zh-keys">键盘操作</a>
+      <a href="#zh-faq">常见问题</a>
+    </nav>
+    <select class="langsel" data-langsel="1" aria-label="Language / 言語">
+      <option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option><option value="ko">한국어</option>
+    </select>
+    <a class="openapp appLink" href="https://claude.ai/artifact/2AewRccbhyU58P1rbtovsU">打开应用</a>
+  </div>
+</header>
+
+<main id="zh-top">
+<div class="wrap">
+
+  <section class="hero">
+    <div>
+      <h1><span>Play on Sound</span><br>使用指南</h1>
+      <p>这是一款可用于演出和活动现场放音的浏览器采样器。只要点按音板，音乐和音效都能立刻播放。本指南配有真实的界面截图和操作视频，一看就懂。</p>
+      <div class="cta">
+        <a class="btn primary appLink" href="https://claude.ai/artifact/2AewRccbhyU58P1rbtovsU">打开应用</a>
+        <a class="btn" href="#zh-assign">先来导入声音</a>
+      </div>
+      <ul class="facts">
+        <li><b>120</b>个音板（音乐60·音效60）</li>
+        <li><b>4</b>种播放方式</li>
+        <li><b>0元</b>无需安装·支持离线</li>
+      </ul>
+    </div>
+    <div>
+      <div class="phone"><img src="img-zh/home.webp" width="780" height="1688" alt="Play on Sound 的主界面，排列着音乐和音效的音板" loading="eager"></div>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section class="sec full" id="zh-start">
+    <div>
+      <span class="num">01</span>
+      <h2>认识界面</h2>
+      <p class="lead">打开应用后，从上到下依次是“操作按钮”“调音台”“音乐音板”和“音效音板”。</p>
+      <ol class="legend">
+        <li><i>1</i><span><b>顶栏</b>　左边是项目名称，右边是“编辑”和“菜单”按钮。</span></li>
+        <li><i>2</i><span><b>显示窗（绿色边框）</b>　显示当前点按的音板的名称、文件名和播放方式。</span></li>
+        <li><i>3</i><span><b>调音台</b>　用来调节主音量、音乐音量、音效音量以及淡入淡出时间。</span></li>
+        <li><i>4</i><span><b>MUSIC（音乐）</b>　用来放背景音乐和歌曲。共有5个音组 × 12个音板。</span></li>
+        <li><i>5</i><span><b>SOUND EFFECTS（音效）</b>　用来放掌声、蜂鸣声等短音。同样是5个音组 × 12个音板。</span></li>
+      </ol>
+      <div class="tip">“音组”就像音板的分页。切换 BANK 1〜5，就会显示另外12个音板。总共可以放置音乐60个、音效60个。</div>
+      <h3>横屏也能用</h3>
+      <p>把手机横过来，音板会横向铺得更宽。放在舞台桌面上使用时很方便。</p>
+      <h3>横屏示例</h3>
+      <div class="phone wide"><img src="img-zh/landscape.webp" width="1688" height="780" alt="横屏界面，音板排成6列" loading="lazy"></div>
+      <p class="cap">横屏时，音板排成6列。</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="sec vid" id="zh-assign">
+    <div>
+      <span class="num">02</span>
+      <h2>给音板导入声音</h2>
+      <p class="lead">刚开始时，所有音板都是空的。先开启“编辑”，再把声音文件一个一个放进去。</p>
+      <ol class="steps">
+        <li>点按右上角的<b>“编辑”</b>将其开启。音板周围会出现虚线。</li>
+        <li><b>点按</b>想放入声音的<b>音板</b>，设置窗口就会打开。</li>
+        <li>点按<b>“选择文件”</b>，选择手机或电脑里的音频文件。</li>
+        <li>给它起一个<b>显示名称</b>（例如：开场）。这是显示在音板上的名字。</li>
+        <li>选一个喜欢的<b>颜色</b>。正式演出时更容易分辨。</li>
+        <li>点按<b>“确定”</b>。再点一次“编辑”将其关闭，就可以演奏了。</li>
+      </ol>
+      <div class="tip">在电脑上，也可以把文件<b>直接拖放到音板上</b>来导入。</div>
+      <div class="warn">每个文件最大25MB。如果歌曲太长放不进去，请先用音频编辑软件剪短。过长的音频会占用手机大量内存。</div>
+      <p><b>想移除时：</b>在音板的设置窗口里点按“移除音频·链接”。名称、颜色和各项设置也会恢复到初始状态。</p>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/assign.mp4" poster="video/assign.webp" muted loop playsinline controls preload="metadata" aria-label="给音板导入声音的操作视频"></video></div>
+      <p class="vnote">🔊 视频默认静音播放。想听声音，请点按视频右下角的喇叭图标。</p>
+      <p class="cap">编辑 → 点按音板 → 选择文件 → 名称 → 颜色 → 确定</p>
+    </div>
+  </section>
+
+  <section class="sec full">
+    <div>
+      <h3 style="margin-top:0">设置窗口（点按音板时）</h3>
+      <div class="phone"><img src="img-zh/dialog.webp" width="780" height="1688" alt="音板的设置窗口" loading="lazy"></div>
+      <p class="cap">文件、显示名称、Spotify、播放方式、循环、颜色、音量等，都在这个窗口里设置。</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="sec flip vid" id="zh-play">
+    <div>
+      <span class="num">03</span>
+      <h2>播放与停止</h2>
+      <p class="lead">在“编辑”关闭的状态下，只要点按音板就会播放。</p>
+      <ul>
+        <li>正在播放的音板，会有<b>白色边框</b>和<b>进度条</b>。</li>
+        <li>音组标题上出现<b>红点</b>，表示该音组里有音板正在播放。即使正在查看其他音组，也能知道哪里在响。</li>
+        <li>“切换”方式的音板，再点按一次就会停止。</li>
+      </ul>
+      <h3>停止按钮</h3>
+      <table>
+        <tr><th>按钮</th><th>作用</th></tr>
+        <tr><td>全部停止</td><td>停止所有正在播放的声音。</td></tr>
+        <tr><td>停止音乐</td><td>只停止音乐音板。</td></tr>
+        <tr><td>停止音效</td><td>只停止音效音板。</td></tr>
+        <tr><td>淡出停止</td><td>一边慢慢降低音量，一边全部停止。</td></tr>
+        <tr><td>声音 开 / 关</td><td>每按一次，就在“发出整体声音”和“静音”之间切换。</td></tr>
+      </table>
+      <div class="tip">每个音板的播放方式都可以单独设置。请看下一节“播放方式”。</div>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/play.mp4" poster="video/play.webp" muted loop playsinline controls preload="metadata" aria-label="播放音板的操作视频"></video></div>
+      <p class="vnote">🔊 视频默认静音播放。想听声音，请点按视频右下角的喇叭图标。</p>
+      <p class="cap">播放背景音乐，并用交叉淡化切到下一首。音效也可以叠加播放。</p>
+    </div>
+  </section>
+
+  <section class="sec full">
+    <div>
+      <h3 style="margin-top:0">播放时的界面</h3>
+      <div class="phone"><img src="img-zh/playing.webp" width="780" height="1688" alt="音板正在播放的界面，出现白色边框和进度条" loading="lazy"></div>
+      <p class="cap">正在播放的音板会被白色边框围住，下方出现进度条。</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="sec" id="zh-modes">
+    <div>
+      <span class="num">04</span>
+      <h2>4种播放方式</h2>
+      <p class="lead">每个音板都可以选择“怎样播放”。在音板设置窗口的“播放方式”里更改。</p>
+      <table>
+        <tr><th>播放方式</th><th>效果</th><th>适合的用法</th></tr>
+        <tr><td>不限（叠加播放）</td><td>每点按一次，就叠加播放一次。</td><td>掌声、欢呼声、短音效</td></tr>
+        <tr><td>鼓点</td><td>每点按一次，就停止前面的声音，并从头重新播放。</td><td>鼓、节奏、需要连续点按的声音</td></tr>
+        <tr><td>切换</td><td>点按播放，再点按一次停止。</td><td>背景音乐、歌曲</td></tr>
+        <tr><td>按住播放</td><td>手指按住时才播放，松开就停止。</td><td>蜂鸣声、警报声</td></tr>
+      </table>
+      <h3>循环（重复播放）</h3>
+      <p>勾选“循环”后，播放到结尾会回到开头，重复播放。很适合背景音乐。</p>
+      <div class="tip">默认设置是：音乐音板为“切换”，音效音板为“不限（叠加播放）”。</div>
+    </div>
+    <div class="media">
+      <div class="phone"><img src="img-zh/dialog.webp" width="780" height="1688" alt="包含播放方式选择栏的设置窗口" loading="lazy"></div>
+      <p class="cap">“播放方式”和“循环”都在这个窗口里。</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="sec flip" id="zh-mixer">
+    <div>
+      <span class="num">05</span>
+      <h2>音量与淡入淡出</h2>
+      <p class="lead">用屏幕上方的调音台，调节整体的声音。</p>
+      <table>
+        <tr><th>项目</th><th>作用</th></tr>
+        <tr><td>主音量</td><td>整体音量。默认值是100%。</td></tr>
+        <tr><td>音乐音量</td><td>只调节音乐音板的音量。</td></tr>
+        <tr><td>音效音量</td><td>只调节音效音板的音量。</td></tr>
+        <tr><td>淡入淡出时间</td><td>停止或切换时，声音慢慢变化的时长（秒）。</td></tr>
+        <tr><td>交叉淡化</td><td>开启后，播放下一首歌时，前一首会渐渐淡出并与之重叠。</td></tr>
+      </table>
+      <h3>交叉淡化的用法</h3>
+      <ol class="steps">
+        <li>点按“MUSIC”里的<b>交叉淡化</b>按钮将其开启。</li>
+        <li>把<b>淡入淡出时间</b>设为2秒左右。</li>
+        <li>在有歌曲正在播放时，点按另一首歌的音板。</li>
+      </ol>
+      <h3>整体均衡器（带开关）</h3>
+      <p>可以调节整个应用的音质（低音、高音等）。为了方便不需要它的人，这里设有<b>开/关开关</b>。关闭时，声音不会有任何变化。</p>
+      <ol class="steps">
+        <li>打开菜单里的<b>“均衡器”</b>。</li>
+        <li>把最上面的开关设为<b>开</b>。</li>
+        <li>用手指滑动竖条来调整。63Hz·125Hz·250Hz·500Hz·1kHz·2kHz·4kHz·8kHz·16kHz共<b>9个频段</b>，每个都可以在−10〜+10 dB之间调节。</li>
+        <li>拿不准时，就点按<b>预设</b>（均衡·低音增强·柔和·动感·清晰·高音增强）。自己拖动竖条后，会变为“自定义”。</li>
+        <li>下方的3个开关，可分别开启或关闭<b>UHQ升频器</b>（让高音更清晰）、<b>音乐厅</b>（像在音乐厅里的混响）和<b>立体声场</b>（把声音向左右扩展。这是类似 Dolby Atmos 的声场效果，并非真正的 Dolby 处理）。</li>
+        <li>满意的设置，可以输入名称后点按<b>“保存当前设置”</b>，存入<b>我的预设</b>（最多12个）。竖条高度和3个开关会一起保存，点按即可调用。“删除”需要连续点按两次才会删除。</li>
+      </ol>
+      <div class="tip">这个均衡器作用于所有音乐和音效。如果只想调节某一个音板的音质，请在音板设置的“均衡器”（低频·中频·高频）中调整。设置会保存在这个浏览器里。</div>
+      <div class="tip">手机整体的音量，请用机身的音量键调节。网页无法读取或更改手机的音量，所以建议主音量保持100%，用机身音量来调整。</div>
+    </div>
+    <div class="media">
+      <div class="phone"><img src="img-zh/home.webp" width="780" height="1688" alt="主界面，上方是调音台" loading="lazy"></div>
+      <p class="cap">屏幕上方就是调音台。</p>
+      <div class="cols" style="margin-top:26px"><figure><div class="phone"><img src="img-zh/menu-eq.webp" width="780" height="1688" alt="均衡器界面。有开/关开关、9根竖条和预设" loading="lazy"></div><p class="cap">菜单 → 均衡器</p></figure><figure><div class="phone"><img src="img-zh/menu-eq2.webp" width="780" height="1688" alt="3个音效开关和我的预设" loading="lazy"></div><p class="cap">开关和我的预设</p></figure></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="sec vid" id="zh-lock">
+    <div>
+      <span class="num">06</span>
+      <h2>音量·淡入淡出的锁定</h2>
+      <p class="lead">这个功能可以防止在演出中不小心碰到滑块，导致音量改变。</p>
+      <ul>
+        <li>点按每个滑块右边的<b>锁形按钮</b>，该滑块就会被固定。再点按一次即可解除。</li>
+        <li>用<b>全部锁定</b>按钮，可以一次锁定全部4个滑块。再点按一次，就全部解锁。</li>
+        <li><b>锁定主音量后</b>，除淡入淡出时间以外的滑块（音乐·音效的音量）也无法操作了。</li>
+      </ul>
+      <div class="tip">即使锁定，音板也照样能播放。“全部停止”和“声音 开 / 关”也和平时一样可以使用。</div>
+      <p>锁定状态会按项目分别保存。</p>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/lock.mp4" poster="video/lock.webp" muted loop playsinline controls preload="metadata" aria-label="锁定滑块的操作视频"></video></div>
+      <p class="vnote">🔊 视频默认静音播放。想听声音，请点按视频右下角的喇叭图标。</p>
+      <p class="cap">锁定主音量后，音量滑块就无法移动了。</p>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="sec flip" id="zh-pad">
+    <div>
+      <span class="num">07</span>
+      <h2>每个音板的详细设置</h2>
+      <p class="lead">在音板设置窗口里，可以逐个调整声音的播放效果。</p>
+      <table>
+        <tr><th>项目</th><th>作用</th></tr>
+        <tr><td>最大音量</td><td>这个音板的音量。如果比其他声音大得多，就把它调低。</td></tr>
+        <tr><td>声像</td><td>左右声道的分配。居中为标准。</td></tr>
+        <tr><td>播放位置</td><td>想从声音的中途开始时，设置开始位置（秒）。</td></tr>
+        <tr><td>淡入</td><td>开始播放时，声音逐渐变大的时长。</td></tr>
+        <tr><td>淡出</td><td>停止时，声音逐渐变小的时长。</td></tr>
+        <tr><td>均衡器</td><td>用低频·中频·高频3段来调整音色（在±的范围内调节）。</td></tr>
+      </table>
+      <h3>窗口下方的按钮</h3>
+      <table>
+        <tr><td>试听</td><td>在确定之前，用当前设置播放来确认效果。</td></tr>
+        <tr><td>复制／粘贴</td><td>把设置复制到别的音板。需要做很多个相同设置时很方便。</td></tr>
+        <tr><td>重置设置</td><td>把音量、淡入淡出等恢复为默认设置。声音、名称和颜色会保留。</td></tr>
+        <tr><td>移除音频·链接</td><td>清空音板。名称、颜色和各项设置也会恢复到初始状态。</td></tr>
+      </table>
+      <div class="tip">一开启“编辑”，正在播放的声音就会自动停止。设置过程中，声音不会一直响着。</div>
+    </div>
+    <div class="media">
+      <div class="phone"><img src="img-zh/dialog-eq.webp" width="780" height="1688" alt="展开了均衡器的设置窗口" loading="lazy"></div>
+      <p class="cap">展开“均衡器”后，会出现低频·中频·高频的滑块。</p>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="sec" id="zh-spotify">
+    <div>
+      <span class="num">08</span>
+      <h2>Spotify 音板</h2>
+      <p class="lead">粘贴 Spotify 的链接，就能创建用来打开歌曲、专辑或歌单的音板。</p>
+      <ol class="steps">
+        <li>在 Spotify 应用里，对歌曲或歌单执行<b>“分享”→“复制链接”</b>。</li>
+        <li>开启“编辑”，点按音板。</li>
+        <li>把复制的链接粘贴到<b>Spotify</b>栏里。</li>
+        <li>设置名称和颜色，点按“确定”。</li>
+      </ol>
+      <p>音板上会出现<b>SPOTIFY</b>标记。点按后，会打开 Spotify 应用（或网页版）。</p>
+      <div class="warn">Spotify 的声音由 Spotify 那边播放。在这个应用里无法对它添加淡入淡出、均衡器、循环等效果（这是 Spotify 的机制所限，无法实现）。</div>
+    </div>
+    <div class="media">
+      <div class="cols">
+        <figure><div class="phone"><img src="img-zh/dialog-spotify.webp" width="780" height="1688" alt="填入了 Spotify 链接的设置窗口" loading="lazy"></div><p class="cap">粘贴链接</p></figure>
+        <figure><div class="phone"><img src="img-zh/spotify-pad.webp" width="780" height="1688" alt="带有 SPOTIFY 标记的音板" loading="lazy"></div><p class="cap">出现标记</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="sec flip vid" id="zh-project">
+    <div>
+      <span class="num">09</span>
+      <h2>项目的保存与管理</h2>
+      <p class="lead">可以把音板的内容作为一个整体（项目）保存，想存多少个都行。按演出、按活动分开保存会很方便。</p>
+      <p>每次更改都会<b>自动保存</b>。就算忘了点保存按钮也没关系。</p>
+      <p>从右上角的<b>“菜单”</b>，可以进行以下操作。</p>
+      <table>
+        <tr><th>菜单</th><th>作用</th></tr>
+        <tr><td>新建</td><td>创建一个空项目并切换过去。</td></tr>
+        <tr><td>打开</td><td>从已保存的项目列表中选择并打开。</td></tr>
+        <tr><td>覆盖保存</td><td>立即保存当前状态。</td></tr>
+        <tr><td>另存为</td><td>连同声音一起复制，并以另一个名称保存。</td></tr>
+        <tr><td>重命名项目</td><td>更改当前项目的名称。音板设置和音频保持不变。</td></tr>
+        <tr><td>删除</td><td>删除所选的项目。无法恢复。</td></tr>
+        <tr><td>导出到文件</td><td>把项目连同声音一起做成一个文件。用于备份，或转移到其他设备。文件名为“项目名称-play on sound”。</td></tr>
+        <tr><td>从文件导入</td><td>把导出的文件作为新项目打开。</td></tr>
+      </table>
+      <div class="tip">数据保存在你所用的浏览器里。更换设备或清除浏览器数据之前，请先用“导出到文件”保存。</div>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/project.mp4" poster="video/project.webp" muted loop playsinline controls preload="metadata" aria-label="保存并切换项目的操作视频"></video></div>
+      <p class="vnote">🔊 视频默认静音播放。想听声音，请点按视频右下角的喇叭图标。</p>
+      <p class="cap">另存为 → 新建 → 用“打开”来切换</p>
+    </div>
+  </section>
+
+  <section class="sec full">
+    <div>
+      <h3 style="margin-top:0">菜单界面</h3>
+      <div class="cols">
+        <figure><div class="phone"><img src="img-zh/menu.webp" width="780" height="1688" alt="菜单列表" loading="lazy"></div><p class="cap">菜单</p></figure>
+        <figure><div class="phone"><img src="img-zh/menu-open.webp" width="780" height="1688" alt="项目列表" loading="lazy"></div><p class="cap">打开</p></figure>
+        <figure><div class="phone"><img src="img-zh/menu-saveas.webp" width="780" height="1688" alt="另存为界面" loading="lazy"></div><p class="cap">另存为</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="sec" id="zh-prefs">
+    <div>
+      <span class="num">10</span>
+      <h2>显示与设置、锁定</h2>
+      <h3>显示</h3>
+      <ul>
+        <li><b>按键显示</b>：选择是否在音板上显示键盘的按键名。“自动”表示只在有键盘的环境中显示。</li>
+        <li><b>进度条</b>：选择是否显示音板下方的播放位置条。</li>
+        <li><b>音板高度</b>：从“低·标准·高”中选择音板的纵向大小。</li>
+      </ul>
+      <h3>设置</h3>
+      <ul>
+        <li><b>Language / 言語</b>：从日本語·English·简体中文·한국어中选择应用的显示语言。可以点按屏幕顶部“编辑”和“菜单”之间的<b>🌐按钮</b>，或菜单最上方的<b>“Language / 言語”</b>来切换。默认值会根据设备或浏览器的语言自动决定。切换后应用会重新加载，已保存的项目不会丢失。</li>
+        <li><b>同时发声数</b>：可以同时播放的声音数量。在较旧的设备上声音断断续续时，请把数值调小。</li>
+        <li><b>静音开关开启时也发声</b>：即使 iPhone 的静音开关处于开启状态，也能发出声音。</li>
+        <li><b>保持屏幕常亮</b>：防止演奏时屏幕熄灭。</li>
+        <li><b>清除所有数据</b>：删除所有项目和音频。无法恢复。</li>
+      </ul>
+      <h3>管理员模式（编辑锁定）</h3>
+      <p>可以用 PIN 锁定编辑。我们还准备了几种忘记 PIN 时的解锁方法。详情请看<a href="#zh-admin">下一节“管理员模式”</a>。</p>
+    </div>
+    <div class="media">
+      <div class="cols">
+        <figure><div class="phone"><img src="img-zh/menu-display.webp" width="780" height="1688" alt="显示设置界面" loading="lazy"></div><p class="cap">显示</p></figure>
+        <figure><div class="phone"><img src="img-zh/menu-settings.webp" width="780" height="1688" alt="设置界面" loading="lazy"></div><p class="cap">设置</p></figure>
+      </div>
+      <div class="cols" style="margin-top:26px"><figure><div class="phone"><img src="img-zh/menu-admin.webp" width="780" height="1688" alt="管理员模式的设置界面" loading="lazy"></div><p class="cap">管理员模式（初始设置）</p></figure></div>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="sec" id="zh-admin">
+    <div>
+      <span class="num">11</span>
+      <h2>管理员模式与忘记 PIN 时</h2>
+      <p class="lead">设置好 PIN 后，就可以锁定编辑等操作。当你想把舞台操作交给别人，或想防止演出中误操作时，可以用它。</p>
+      <h3>启用锁定</h3>
+      <ol class="steps">
+        <li>打开菜单里的<b>“管理员模式”</b>。</li>
+        <li>输入4〜8位的<b>PIN</b>。为了确认，请再输入一次相同的内容。</li>
+        <li>在<b>“忘记 PIN 时的补救方式（可选）”</b>里，设置你需要的方式（可选）。界面较长，请向下滚动。</li>
+        <li>点按<b>“启用锁定”</b>。</li>
+        <li>界面上会显示<b>恢复码</b>。请务必抄写下来，然后点按“已记下”。</li>
+        <li>点按菜单里的<b>“立即锁定”</b>，就会锁定。</li>
+      </ol>
+      <p><b>锁定期间不能做的事：</b>编辑、Spotify 搜索、新建、另存为、重命名项目、删除、从文件导入。<br><b>锁定期间仍可做的事：</b>演奏、音量操作、打开项目、导出到文件。</p>
+      <h3>解锁</h3>
+      <p>在菜单的“管理员模式”里输入 PIN，然后点按“解锁”。</p>
+      <h3>忘记 PIN 时</h3>
+      <p>在锁定状态下的“管理员模式”界面，点按<b>“忘记 PIN 时”</b>。你设置过的方式会列出来，任选其中一种即可解锁。项目不会丢失。</p>
+      <div class="tscroll"><table>
+        <tr><th>方式</th><th>做法</th><th>注意</th></tr>
+        <tr><td>密保问题</td><td>事先选择一个问题（或自己写一个）并设定答案。回答正确就会解锁。不区分平假名·片假名、大小写和空格的差异。</td><td>错误5次后，10分钟内无法作答</td></tr>
+        <tr><td>密码</td><td>设定一个4〜32个字符的密码。设置时为了确认，需要输入两次。</td><td>错误5次后，10分钟内无法作答</td></tr>
+        <tr><td>图案</td><td>在3×3的点阵上，滑过4个以上的点来设定。为了确认，需要输入两次。用手指滑动或依次点按都可以。</td><td>错误5次后，10分钟内无法作答</td></tr>
+        <tr><td>生物识别</td><td>通过设备的指纹·面部识别（或屏幕锁定）验证本人身份来解锁。</td><td>需要以 HTTPS 打开的页面和受支持的设备。只能在注册时所用的设备和浏览器上使用。在 claude.ai 上的应用中无法使用</td></tr>
+        <tr><td>恢复码</td><td>设置 PIN 时只会显示一次的“XXXXX-XXXXX”格式的代码。输入后即可解锁。</td><td>请抄写在纸上等。无法再次显示，但在已解锁的状态下可以重新生成</td></tr>
+        <tr><td>等待24小时</td><td>所有方式都无法使用时的最后手段。点按“申请解锁”，24小时后即可解锁。</td><td>申请期间如果想起了 PIN 并输入，申请会自动撤销</td></tr>
+      </table></div>
+      <p>解锁之后，如有需要，请设置新的 PIN。</p>
+      <h3>事后设置·更改补救方式</h3>
+      <p>在已解锁的状态下，打开菜单里的“管理员模式”。可以对“密保问题”“密码”“图案”“生物识别”“重新生成恢复码”进行设置、更改和删除。</p>
+      <div class="warn">这个管理员模式只是一个在浏览器内运行的简易锁。它用来防止误操作，并不能强力防范他人。PIN 请避开生日等容易被猜到的号码，密保问题的答案也请选择他人不知道的内容。</div>
+    </div>
+    <div class="media">
+      <div class="cols">
+        <figure><div class="phone"><img src="img-zh/admin-setup.webp" width="780" height="1688" alt="管理员模式的初始设置界面" loading="lazy"></div><p class="cap">PIN（再输入一次以确认）</p></figure>
+        <figure><div class="phone"><img src="img-zh/admin-setup-pw.webp" width="780" height="1688" alt="密码设置栏" loading="lazy"></div><p class="cap">密码</p></figure>
+        <figure><div class="phone"><img src="img-zh/admin-setup-pat.webp" width="780" height="1688" alt="3×3图案设置栏" loading="lazy"></div><p class="cap">3×3图案</p></figure>
+        <figure><div class="phone"><img src="img-zh/admin-code.webp" width="780" height="1688" alt="恢复码显示界面" loading="lazy"></div><p class="cap">恢复码只显示一次</p></figure>
+        <figure><div class="phone"><img src="img-zh/admin-unlocked.webp" width="780" height="1688" alt="解锁状态下的管理员模式" loading="lazy"></div><p class="cap">解锁状态下的界面</p></figure>
+        <figure><div class="phone"><img src="img-zh/admin-forgot.webp" width="780" height="1688" alt="忘记 PIN 时的界面" loading="lazy"></div><p class="cap">忘记 PIN 时</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec full" id="zh-mobile">
+    <div>
+      <span class="num">12</span>
+      <h2>iPhone·离线使用的小技巧</h2>
+      <ol class="steps">
+        <li><b>第一次点按后，声音才能使用。</b>如果没有声音，请再点按一次。</li>
+        <li><b>静音开关</b>处于开启状态时，可能不会发声。请在菜单的“设置”里开启“静音开关开启时也发声”。</li>
+        <li><b>添加到主屏幕</b>后，就能像应用一样全屏使用。iPhone 请用 Safari 的分享按钮选择“添加到主屏幕”。Android 请从浏览器菜单选择“安装应用”或“添加到主屏幕”。</li>
+        <li><b>离线</b>：GitHub 公开版只要打开过一次，即使没有网络也能打开并播放。</li>
+        <li><b>较长的音频</b>会占用较多内存。建议使用几分钟以内的文件。</li>
+      </ol>
+      <div class="warn">iPhone 的 Safari 如果长时间不打开该页面，可能会清除已保存的数据。重要的项目请定期用“导出到文件”备份。</div>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="sec full" id="zh-keys">
+    <div>
+      <span class="num">13</span>
+      <h2>用键盘操作</h2>
+      <p class="lead">在电脑上，也可以用键盘播放音板。当前显示的音组里的12个音板，已分配到各个按键上。</p>
+      <div class="tscroll"><table>
+        <tr><th>音板</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
+        <tr><td>音乐</td><td><kbd>1</kbd></td><td><kbd>2</kbd></td><td><kbd>3</kbd></td><td><kbd>4</kbd></td><td><kbd>Q</kbd></td><td><kbd>W</kbd></td><td><kbd>E</kbd></td><td><kbd>R</kbd></td><td><kbd>A</kbd></td><td><kbd>S</kbd></td><td><kbd>D</kbd></td><td><kbd>F</kbd></td></tr>
+        <tr><td>音效</td><td><kbd>7</kbd></td><td><kbd>8</kbd></td><td><kbd>9</kbd></td><td><kbd>0</kbd></td><td><kbd>U</kbd></td><td><kbd>I</kbd></td><td><kbd>O</kbd></td><td><kbd>P</kbd></td><td><kbd>J</kbd></td><td><kbd>K</kbd></td><td><kbd>L</kbd></td><td><kbd>;</kbd></td></tr>
+      </table></div>
+      <p>按 <kbd>Esc</kbd> 键，可以停止所有声音。</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec full" id="zh-faq">
+    <div>
+      <span class="num">14</span>
+      <h2>常见问题</h2>
+      <details><summary>我忘记了 PIN</summary><p>请在锁定状态下的“管理员模式”界面点按“忘记 PIN 时”。你设置过的密保问题、密码、图案、生物识别、恢复码都可以使用。如果一个都没有，可以用等待24小时的方式解锁。项目不会丢失。详情请看<a href="#zh-admin">管理员模式</a>。</p></details>
+      <details><summary>没有声音</summary><p>请先点按一下屏幕，再点按音板。如果还是没有声音，请检查是否处于“声音 关”，主音量或音量滑块是否被调到了0，以及设备的音量是否被调低。iPhone 还请检查静音开关，以及设置里的“静音开关开启时也发声”。</p></details>
+      <details><summary>关闭浏览器后，音板里的内容会消失吗？</summary><p>不会。内容已自动保存，下次打开时依然在。不过，在无痕浏览模式下，或清除了浏览器数据时，内容会消失。</p></details>
+      <details><summary>想在其他手机或电脑上使用同样的音板</summary><p>请用菜单里的“导出到文件”生成文件，然后在另一台设备上使用“从文件导入”。声音也会一起转移。</p></details>
+      <details><summary>可以使用哪些音频文件？</summary><p>你的浏览器能播放的音频文件（MP3、WAV、M4A 等）都可以使用。每个文件最大25MB。</p></details>
+      <details><summary>能给 Spotify 的歌曲添加淡入淡出或循环吗？</summary><p>不能。Spotify 的声音由 Spotify 那边播放，所以在这个应用里无法处理。需要淡入淡出或循环的歌曲，请把你自己的音频文件放进音板。</p></details>
+      <details><summary>我不小心把音板里的内容删掉了</summary><p>没有撤销功能。建议事先用“另存为”或“导出到文件”备份重要的项目，这样更放心。</p></details>
+      <details><summary>不想在演出中误操作</summary><p>把“编辑”保持关闭，就只能点按播放。再配合滑块的“全部锁定”，或用“管理员模式”锁定编辑，就更放心了。</p></details>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a class="appLink" href="https://claude.ai/artifact/2AewRccbhyU58P1rbtovsU">打开 Play on Sound</a>　／　<a href="#zh-top">回到页面顶部</a></p>
+    <p>Play on Sound 使用指南</p>
+  </div>
+</footer>
+
+
+
+
+</div>
+<div class="langpage" data-lang="ko" data-title="Play on Sound 사용 가이드" hidden>
+
+
+
+
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#ko-top" aria-label="페이지 맨 위로">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ko-gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c322e"/><stop offset="1" stop-color="#111412"/></linearGradient><linearGradient id="ko-gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd37a"/><stop offset="1" stop-color="#f2a007"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#gT)" stroke="#3a403c" stroke-width="1.5"/><path d="M12 14.5v19a1.5 1.5 0 0 0 2.3 1.3l15-9.5a1.5 1.5 0 0 0 0-2.6l-15-9.5A1.5 1.5 0 0 0 12 14.5z" fill="url(#gA)"/><path d="M33.5 18a9 9 0 0 1 0 12" fill="none" stroke="#f2a007" stroke-width="2.6" stroke-linecap="round"/><path d="M38 12.5a16 16 0 0 1 0 23" fill="none" stroke="#f2a007" stroke-opacity="0.5" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <b>GUIDE</b>
+    </a>
+    <nav class="toc" id="ko-toc" aria-label="목차">
+      <a href="#ko-start">화면 구성</a>
+      <a href="#ko-assign">소리 넣기</a>
+      <a href="#ko-play">재생하기</a>
+      <a href="#ko-modes">재생 방식</a>
+      <a href="#ko-mixer">볼륨·페이드</a>
+      <a href="#ko-lock">잠금</a>
+      <a href="#ko-pad">패드 설정</a>
+      <a href="#ko-spotify">Spotify</a>
+      <a href="#ko-project">프로젝트</a>
+      <a href="#ko-prefs">표시·설정</a>
+      <a href="#ko-admin">관리자 모드</a>
+      <a href="#ko-mobile">iPhone·오프라인</a>
+      <a href="#ko-keys">키 조작</a>
+      <a href="#ko-faq">Q&amp;A</a>
+    </nav>
+    <select class="langsel" data-langsel="1" aria-label="Language / 言語">
+      <option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option><option value="ko">한국어</option>
+    </select>
+    <a class="openapp appLink" href="https://claude.ai/artifact/2AewRccbhyU58P1rbtovsU">앱 열기</a>
+  </div>
+</header>
+
+<main id="ko-top">
+<div class="wrap">
+
+  <section class="hero">
+    <div>
+      <h1><span>Play on Sound</span><br>사용 가이드</h1>
+      <p>라이브나 이벤트에서 소리를 틀 때 쓸 수 있는 브라우저 샘플러입니다. 패드를 탭하기만 하면 음악도 효과음도 바로 재생할 수 있습니다. 이 가이드는 실제 화면과 조작 영상으로 설명합니다.</p>
+      <div class="cta">
+        <a class="btn primary appLink" href="https://claude.ai/artifact/2AewRccbhyU58P1rbtovsU">앱 열기</a>
+        <a class="btn" href="#ko-assign">먼저 소리를 넣어 보기</a>
+      </div>
+      <ul class="facts">
+        <li><b>120</b>패드 (음악 60 · 효과음 60)</li>
+        <li><b>4</b>가지 재생 방식</li>
+        <li><b>0원</b>설치 불필요 · 오프라인 OK</li>
+      </ul>
+    </div>
+    <div>
+      <div class="phone"><img src="img-ko/home.webp" width="780" height="1688" alt="Play on Sound의 홈 화면. 음악과 효과음 패드가 나란히 있습니다" loading="eager"></div>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section class="sec full" id="ko-start">
+    <div>
+      <span class="num">01</span>
+      <h2>화면 구성</h2>
+      <p class="lead">앱을 열면 위에서부터 차례로 “조작 버튼”, “믹서”, “음악 패드”, “효과음 패드”가 놓여 있습니다.</p>
+      <ol class="legend">
+        <li><i>1</i><span><b>헤더</b>　왼쪽에 프로젝트 이름, 오른쪽에 “편집”과 “메뉴” 버튼이 있습니다.</span></li>
+        <li><i>2</i><span><b>표시 창(녹색 테두리)</b>　지금 만지고 있는 패드의 이름·파일 이름·재생 방식이 표시됩니다.</span></li>
+        <li><i>3</i><span><b>믹서</b>　마스터·음악·효과음의 볼륨과 페이드 시간을 조정합니다.</span></li>
+        <li><i>4</i><span><b>MUSIC(음악)</b>　BGM이나 곡을 넣는 곳입니다. 5개의 뱅크 × 12개의 패드가 있습니다.</span></li>
+        <li><i>5</i><span><b>SOUND EFFECTS(효과음)</b>　박수나 버저처럼 짧은 소리를 넣는 곳입니다. 여기도 5뱅크 × 12개입니다.</span></li>
+      </ol>
+      <div class="tip">“뱅크”는 패드의 페이지와 같은 것입니다. BANK 1~5를 전환하면 다른 12개의 패드가 나타납니다. 전부 합쳐 음악 60개, 효과음 60개를 둘 수 있습니다.</div>
+      <h3>가로 방향으로도 사용할 수 있습니다</h3>
+      <p>스마트폰을 가로로 돌리면 패드가 옆으로 넓게 배치됩니다. 무대에서 책상 위에 올려 두고 사용할 때 편리합니다.</p>
+      <h3>가로 화면 예시</h3>
+      <div class="phone wide"><img src="img-ko/landscape.webp" width="1688" height="780" alt="가로 방향 화면. 패드가 6열로 배치되어 있습니다" loading="lazy"></div>
+      <p class="cap">가로 방향으로 돌리면 패드가 6열로 배치됩니다.</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="sec vid" id="ko-assign">
+    <div>
+      <span class="num">02</span>
+      <h2>패드에 소리 넣기</h2>
+      <p class="lead">처음에는 패드가 모두 비어 있습니다. “편집”을 켜고 소리 파일을 하나씩 넣습니다.</p>
+      <ol class="steps">
+        <li>오른쪽 위의 <b>“편집”</b>을 눌러 켭니다. 패드 주위에 점선이 나타납니다.</li>
+        <li>소리를 넣고 싶은 <b>패드를 탭</b>합니다. 설정 창이 열립니다.</li>
+        <li><b>“파일 선택”</b>을 눌러 스마트폰이나 컴퓨터 안의 오디오 파일을 고릅니다.</li>
+        <li><b>표시 이름</b>을 붙입니다(예: 오프닝). 패드 위에 표시되는 이름입니다.</li>
+        <li>마음에 드는 <b>색상</b>을 고릅니다. 공연 중에 구분하기 쉬워집니다.</li>
+        <li><b>“확인”</b>을 누릅니다. 다시 “편집”을 눌러 끄면 연주할 수 있습니다.</li>
+      </ol>
+      <div class="tip">파일은 컴퓨터에서 <b>패드로 드래그 앤 드롭</b>해서 넣을 수도 있습니다.</div>
+      <div class="warn">파일 하나당 25MB까지입니다. 곡이 길어서 들어가지 않을 때는 오디오 편집 앱으로 짧게 줄여 주세요. 긴 오디오는 스마트폰의 메모리를 많이 사용합니다.</div>
+      <p><b>빼고 싶을 때는:</b> 패드 설정 창에서 “오디오·링크 해제”를 누릅니다. 이름·색상·각 설정도 처음 상태로 돌아갑니다.</p>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/assign.mp4" poster="video/assign.webp" muted loop playsinline controls preload="metadata" aria-label="패드에 소리를 넣는 조작 영상"></video></div>
+      <p class="vnote">🔊 영상은 처음에는 무음으로 재생됩니다. 소리를 들으려면 영상 오른쪽 아래의 스피커를 눌러 주세요.</p>
+      <p class="cap">편집 → 패드 탭 → 파일 선택 → 이름 → 색상 → 확인</p>
+    </div>
+  </section>
+
+  <section class="sec full">
+    <div>
+      <h3 style="margin-top:0">설정 창(패드를 탭했을 때)</h3>
+      <div class="phone"><img src="img-ko/dialog.webp" width="780" height="1688" alt="패드 설정 창" loading="lazy"></div>
+      <p class="cap">파일, 표시 이름, Spotify, 재생 방식, 루프, 색상, 볼륨 등을 이 창에서 정합니다.</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="sec flip vid" id="ko-play">
+    <div>
+      <span class="num">03</span>
+      <h2>재생하기·정지하기</h2>
+      <p class="lead">“편집”이 꺼진 상태에서 패드를 탭하기만 하면 소리가 납니다.</p>
+      <ul>
+        <li>재생 중인 패드는 <b>흰색 테두리</b>와 <b>진행 바</b>로 알 수 있습니다.</li>
+        <li>뱅크 제목에 <b>빨간 점</b>이 붙으면 그 뱅크 어딘가에서 소리가 나고 있다는 뜻입니다. 다른 뱅크를 보고 있어도 재생 중인 것을 알 수 있습니다.</li>
+        <li>“토글” 패드는 한 번 더 탭하면 멈춥니다.</li>
+      </ul>
+      <h3>정지 버튼</h3>
+      <table>
+        <tr><th>버튼</th><th>기능</th></tr>
+        <tr><td>모두 정지</td><td>재생 중인 소리를 모두 멈춥니다.</td></tr>
+        <tr><td>정지: 음악</td><td>음악 패드만 멈춥니다.</td></tr>
+        <tr><td>정지: 효과음</td><td>효과음 패드만 멈춥니다.</td></tr>
+        <tr><td>페이드 정지</td><td>볼륨을 천천히 낮추면서 모두 멈춥니다.</td></tr>
+        <tr><td>소리 ON / OFF</td><td>누를 때마다 전체 소리를 내거나 끄도록 전환합니다.</td></tr>
+      </table>
+      <div class="tip">패드를 재생하는 방식은 패드마다 바꿀 수 있습니다. 다음의 “재생 방식”을 확인해 주세요.</div>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/play.mp4" poster="video/play.webp" muted loop playsinline controls preload="metadata" aria-label="패드를 재생하는 조작 영상"></video></div>
+      <p class="vnote">🔊 영상은 처음에는 무음으로 재생됩니다. 소리를 들으려면 영상 오른쪽 아래의 스피커를 눌러 주세요.</p>
+      <p class="cap">BGM을 재생하고 크로스페이드로 다음 곡으로 넘어갑니다. 효과음도 겹쳐서 재생합니다.</p>
+    </div>
+  </section>
+
+  <section class="sec full">
+    <div>
+      <h3 style="margin-top:0">재생 중인 화면</h3>
+      <div class="phone"><img src="img-ko/playing.webp" width="780" height="1688" alt="패드가 재생 중인 화면. 흰색 테두리와 진행 바가 표시되어 있습니다" loading="lazy"></div>
+      <p class="cap">재생 중인 패드는 흰색 테두리로 둘러싸이고, 아래에 진행 바가 나타납니다.</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="sec" id="ko-modes">
+    <div>
+      <span class="num">04</span>
+      <h2>4가지 재생 방식</h2>
+      <p class="lead">패드마다 “어떻게 재생할지”를 고를 수 있습니다. 패드 설정 창의 “재생 방식”에서 바꿉니다.</p>
+      <table>
+        <tr><th>재생 방식</th><th>동작</th><th>추천 용도</th></tr>
+        <tr><td>무제한 (중첩 재생)</td><td>탭할 때마다 겹쳐서 재생됩니다.</td><td>박수, 환호, 짧은 효과음</td></tr>
+        <tr><td>드럼</td><td>탭할 때마다 이전 소리를 멈추고 처음부터 다시 재생합니다.</td><td>드럼, 리듬, 연타하는 소리</td></tr>
+        <tr><td>토글</td><td>탭하면 재생, 한 번 더 탭하면 정지합니다.</td><td>BGM, 곡</td></tr>
+        <tr><td>누르는 동안</td><td>손가락을 대고 있는 동안만 재생되고, 떼면 멈춥니다.</td><td>버저, 경보음</td></tr>
+      </table>
+      <h3>루프(반복)</h3>
+      <p>“루프”에 체크하면 끝까지 재생된 뒤 처음으로 돌아가 반복 재생됩니다. BGM에 편리합니다.</p>
+      <div class="tip">기본 설정은 음악 패드가 “토글”, 효과음 패드가 “무제한 (중첩 재생)”입니다.</div>
+    </div>
+    <div class="media">
+      <div class="phone"><img src="img-ko/dialog.webp" width="780" height="1688" alt="재생 방식 선택란이 있는 설정 창" loading="lazy"></div>
+      <p class="cap">“재생 방식”과 “루프”는 이 창에 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="sec flip" id="ko-mixer">
+    <div>
+      <span class="num">05</span>
+      <h2>볼륨과 페이드</h2>
+      <p class="lead">화면 위쪽의 믹서에서 전체 소리를 조정합니다.</p>
+      <table>
+        <tr><th>항목</th><th>기능</th></tr>
+        <tr><td>마스터</td><td>전체 볼륨입니다. 초기값은 100%입니다.</td></tr>
+        <tr><td>음악 볼륨</td><td>음악 패드만의 볼륨입니다.</td></tr>
+        <tr><td>효과음 볼륨</td><td>효과음 패드만의 볼륨입니다.</td></tr>
+        <tr><td>페이드 시간</td><td>멈추거나 전환할 때 소리를 천천히 바꾸는 길이(초)입니다.</td></tr>
+        <tr><td>크로스페이드</td><td>켜 두면 다음 곡을 재생했을 때 이전 곡이 겹치듯이 서서히 사라집니다.</td></tr>
+      </table>
+      <h3>크로스페이드 사용법</h3>
+      <ol class="steps">
+        <li>“MUSIC”의 <b>크로스페이드</b> 버튼을 눌러 켭니다.</li>
+        <li><b>페이드 시간</b>을 2초 정도로 설정합니다.</li>
+        <li>곡이 재생 중일 때 다른 곡의 패드를 탭합니다.</li>
+      </ol>
+      <h3>전체 이퀄라이저 (ON/OFF 가능)</h3>
+      <p>앱 전체의 음질(저음·고음 등)을 조정할 수 있습니다. 사용하지 않는 분을 위해 <b>ON/OFF 스위치</b>가 있습니다. OFF일 때는 소리가 바뀌지 않습니다.</p>
+      <ol class="steps">
+        <li>메뉴의 <b>“이퀄라이저”</b>를 엽니다.</li>
+        <li>맨 위의 스위치를 <b>ON</b>으로 합니다.</li>
+        <li>세로 막대를 손가락으로 쓸어서 조정합니다. 63Hz·125Hz·250Hz·500Hz·1kHz·2kHz·4kHz·8kHz·16kHz의 <b>9개 대역</b>을 각각 −10~+10 dB로 움직일 수 있습니다.</li>
+        <li>어떻게 할지 모르겠을 때는 <b>프리셋</b>(균형·저음 강조·부드럽게·다이내믹·선명하게·고음 강조)을 누릅니다. 직접 막대를 움직이면 “사용자 지정”이 됩니다.</li>
+        <li>아래의 3개 스위치로 <b>UHQ 업스케일러</b>(고음을 또렷하게)·<b>콘서트홀</b>(홀에서 듣는 듯한 울림)·<b>입체 음향</b>(소리를 좌우로 넓게 퍼뜨림. Dolby Atmos 같은 느낌의 확장감이며, 진짜 Dolby 처리는 아닙니다)을 각각 ON/OFF할 수 있습니다.</li>
+        <li>마음에 드는 설정은 이름을 입력하고 <b>“현재 설정 저장”</b>을 누르면 <b>내 프리셋</b>에 남겨 둘 수 있습니다(12개까지). 막대의 높이와 3개의 스위치가 함께 저장되며, 탭해서 불러올 수 있습니다. “삭제”는 두 번 누르면 지워집니다.</li>
+      </ol>
+      <div class="tip">이 이퀄라이저는 음악과 효과음 전체에 적용됩니다. 패드 하나만의 음질은 패드 설정의 “이퀄라이저”(저음역·중음역·고음역)에서 조정합니다. 설정은 이 브라우저에 저장됩니다.</div>
+      <div class="tip">스마트폰 전체 볼륨은 기기의 볼륨 버튼으로 조정합니다. 웹페이지에서는 스마트폰의 볼륨을 읽거나 바꿀 수 없으므로, 마스터는 100%로 두고 기기 볼륨으로 맞추는 것을 권장합니다.</div>
+    </div>
+    <div class="media">
+      <div class="phone"><img src="img-ko/home.webp" width="780" height="1688" alt="홈 화면. 위쪽이 믹서입니다" loading="lazy"></div>
+      <p class="cap">화면 위쪽이 믹서입니다.</p>
+      <div class="cols" style="margin-top:26px"><figure><div class="phone"><img src="img-ko/menu-eq.webp" width="780" height="1688" alt="이퀄라이저 화면. ON/OFF 스위치와 9개의 세로 막대, 프리셋" loading="lazy"></div><p class="cap">메뉴 → 이퀄라이저</p></figure><figure><div class="phone"><img src="img-ko/menu-eq2.webp" width="780" height="1688" alt="3개의 이펙트 스위치와 내 프리셋" loading="lazy"></div><p class="cap">스위치와 내 프리셋</p></figure></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="sec vid" id="ko-lock">
+    <div>
+      <span class="num">06</span>
+      <h2>볼륨·페이드 잠금</h2>
+      <p class="lead">공연 중에 실수로 슬라이더를 건드려 볼륨이 바뀌는 것을 막는 기능입니다.</p>
+      <ul>
+        <li>각 슬라이더 오른쪽에 있는 <b>열쇠 버튼</b>을 누르면 그 슬라이더가 고정됩니다. 한 번 더 누르면 해제됩니다.</li>
+        <li><b>모두 잠금</b> 버튼으로 4개를 한꺼번에 잠글 수 있습니다. 한 번 더 누르면 전부 해제됩니다.</li>
+        <li><b>마스터를 잠그면</b> 페이드 시간 외의 슬라이더(음악·효과음 볼륨)도 조작할 수 없게 됩니다.</li>
+      </ul>
+      <div class="tip">잠가 두어도 패드는 재생할 수 있습니다. “모두 정지”와 “소리 ON / OFF”도 평소처럼 사용할 수 있습니다.</div>
+      <p>잠금 상태는 프로젝트별로 저장됩니다.</p>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/lock.mp4" poster="video/lock.webp" muted loop playsinline controls preload="metadata" aria-label="슬라이더를 잠그는 조작 영상"></video></div>
+      <p class="vnote">🔊 영상은 처음에는 무음으로 재생됩니다. 소리를 들으려면 영상 오른쪽 아래의 스피커를 눌러 주세요.</p>
+      <p class="cap">마스터를 잠그면 볼륨 슬라이더가 움직이지 않게 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="sec flip" id="ko-pad">
+    <div>
+      <span class="num">07</span>
+      <h2>패드별 세부 설정</h2>
+      <p class="lead">패드 설정 창에서는 패드마다 소리가 나는 방식을 조정할 수 있습니다.</p>
+      <table>
+        <tr><th>항목</th><th>기능</th></tr>
+        <tr><td>최대 볼륨</td><td>이 패드의 볼륨입니다. 다른 소리보다 너무 클 때 낮춥니다.</td></tr>
+        <tr><td>밸런스</td><td>좌우 소리의 배분입니다. 중앙이 표준입니다.</td></tr>
+        <tr><td>재생 위치</td><td>소리의 중간부터 시작하고 싶을 때의 시작 위치(초)입니다.</td></tr>
+        <tr><td>페이드 인</td><td>재생을 시작할 때 소리가 점점 커지는 길이입니다.</td></tr>
+        <tr><td>페이드 아웃</td><td>멈출 때 소리가 점점 작아지는 길이입니다.</td></tr>
+        <tr><td>이퀄라이저</td><td>저음역·중음역·고음역의 3개로 음색을 다듬습니다(± 범위에서 조정).</td></tr>
+      </table>
+      <h3>창 아래의 버튼</h3>
+      <table>
+        <tr><td>미리 듣기</td><td>확인을 누르기 전에 지금 설정으로 재생해서 확인합니다.</td></tr>
+        <tr><td>복사 / 붙여넣기</td><td>설정을 다른 패드에 복사합니다. 같은 설정을 여러 개 만들 때 편리합니다.</td></tr>
+        <tr><td>설정 초기화</td><td>볼륨이나 페이드 등을 기본 설정으로 되돌립니다. 소리와 이름, 색상은 그대로 남습니다.</td></tr>
+        <tr><td>오디오·링크 해제</td><td>패드를 비웁니다. 이름·색상·각 설정도 처음 상태로 돌아갑니다.</td></tr>
+      </table>
+      <div class="tip">“편집”을 켜는 순간 재생 중인 소리는 자동으로 멈춥니다. 설정하는 동안 소리가 계속 나는 일은 없습니다.</div>
+    </div>
+    <div class="media">
+      <div class="phone"><img src="img-ko/dialog-eq.webp" width="780" height="1688" alt="이퀄라이저를 연 설정 창" loading="lazy"></div>
+      <p class="cap">“이퀄라이저”를 열면 저음역·중음역·고음역 슬라이더가 나타납니다.</p>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="sec" id="ko-spotify">
+    <div>
+      <span class="num">08</span>
+      <h2>Spotify 패드</h2>
+      <p class="lead">Spotify URL을 붙여넣으면 곡·앨범·플레이리스트를 여는 패드를 만들 수 있습니다.</p>
+      <ol class="steps">
+        <li>Spotify 앱에서 곡이나 플레이리스트의 <b>“공유” → “링크 복사”</b>를 합니다.</li>
+        <li>“편집”을 켜고 패드를 탭합니다.</li>
+        <li><b>Spotify</b> 입력란에 복사한 URL을 붙여넣습니다.</li>
+        <li>이름과 색상을 정하고 “확인”을 누릅니다.</li>
+      </ol>
+      <p>패드 위에 <b>SPOTIFY</b>라는 표시가 붙습니다. 탭하면 Spotify 앱(또는 웹)이 열립니다.</p>
+      <div class="warn">Spotify의 소리는 Spotify 쪽에서 재생됩니다. 이 앱에서 페이드·이퀄라이저·루프 등을 적용할 수는 없습니다(Spotify의 구조상 불가능하기 때문입니다).</div>
+    </div>
+    <div class="media">
+      <div class="cols">
+        <figure><div class="phone"><img src="img-ko/dialog-spotify.webp" width="780" height="1688" alt="Spotify URL을 입력한 설정 창" loading="lazy"></div><p class="cap">URL 붙여넣기</p></figure>
+        <figure><div class="phone"><img src="img-ko/spotify-pad.webp" width="780" height="1688" alt="SPOTIFY 표시가 붙은 패드" loading="lazy"></div><p class="cap">표시가 붙습니다</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="sec flip vid" id="ko-project">
+    <div>
+      <span class="num">09</span>
+      <h2>프로젝트 저장과 관리</h2>
+      <p class="lead">패드의 내용을 하나의 묶음(프로젝트)으로 얼마든지 저장할 수 있습니다. 라이브별, 이벤트별로 나누어 두면 편리합니다.</p>
+      <p>변경 사항은 그때그때 <b>자동으로 저장</b>됩니다. 저장 버튼을 누르는 것을 잊어도 괜찮습니다.</p>
+      <p>오른쪽 위의 <b>“메뉴”</b>에서 다음 조작을 할 수 있습니다.</p>
+      <table>
+        <tr><th>메뉴</th><th>기능</th></tr>
+        <tr><td>새로 만들기</td><td>빈 프로젝트를 만들어 전환합니다.</td></tr>
+        <tr><td>열기</td><td>저장해 둔 프로젝트 목록에서 골라 엽니다.</td></tr>
+        <tr><td>덮어쓰기 저장</td><td>현재 상태를 지금 바로 저장합니다.</td></tr>
+        <tr><td>다른 이름으로 저장</td><td>소리까지 포함해 복제하여 다른 이름으로 저장합니다.</td></tr>
+        <tr><td>프로젝트 이름 변경</td><td>현재 프로젝트의 이름을 바꿉니다. 패드 설정이나 오디오는 그대로입니다.</td></tr>
+        <tr><td>삭제</td><td>선택한 프로젝트를 삭제합니다. 되돌릴 수 없습니다.</td></tr>
+        <tr><td>파일로 내보내기</td><td>프로젝트를 소리째 하나의 파일로 만듭니다. 백업이나 다른 기기로 옮길 때 사용합니다. 파일 이름은 “프로젝트 이름-play on sound”가 됩니다.</td></tr>
+        <tr><td>파일에서 불러오기</td><td>내보낸 파일을 새 프로젝트로 엽니다.</td></tr>
+      </table>
+      <div class="tip">데이터는 사용 중인 브라우저 안에 저장됩니다. 기기를 바꿀 때나 브라우저 데이터를 지울 때는 먼저 “파일로 내보내기”로 저장해 주세요.</div>
+    </div>
+    <div class="media">
+      <div class="phone vp"><video src="video/project.mp4" poster="video/project.webp" muted loop playsinline controls preload="metadata" aria-label="프로젝트를 저장하고 전환하는 조작 영상"></video></div>
+      <p class="vnote">🔊 영상은 처음에는 무음으로 재생됩니다. 소리를 들으려면 영상 오른쪽 아래의 스피커를 눌러 주세요.</p>
+      <p class="cap">다른 이름으로 저장 → 새로 만들기 → 열기로 전환</p>
+    </div>
+  </section>
+
+  <section class="sec full">
+    <div>
+      <h3 style="margin-top:0">메뉴 화면</h3>
+      <div class="cols">
+        <figure><div class="phone"><img src="img-ko/menu.webp" width="780" height="1688" alt="메뉴 목록" loading="lazy"></div><p class="cap">메뉴</p></figure>
+        <figure><div class="phone"><img src="img-ko/menu-open.webp" width="780" height="1688" alt="프로젝트 목록" loading="lazy"></div><p class="cap">열기</p></figure>
+        <figure><div class="phone"><img src="img-ko/menu-saveas.webp" width="780" height="1688" alt="다른 이름으로 저장 화면" loading="lazy"></div><p class="cap">다른 이름으로 저장</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="sec" id="ko-prefs">
+    <div>
+      <span class="num">10</span>
+      <h2>표시와 설정, 잠금</h2>
+      <h3>표시</h3>
+      <ul>
+        <li><b>키 표시</b>: 패드에 키보드 키 이름을 표시할지 선택합니다. “자동”은 키보드가 있는 환경에서만 표시합니다.</li>
+        <li><b>진행 바</b>: 패드 아래의 재생 위치 바를 표시할지 선택합니다.</li>
+        <li><b>패드 높이</b>: 패드의 세로 크기를 “낮음·표준·높음” 중에서 선택합니다.</li>
+      </ul>
+      <h3>설정</h3>
+      <ul>
+        <li><b>Language / 言語</b>: 앱의 표시 언어를 日本語·English·简体中文·한국어 중에서 선택합니다. 화면 위쪽의 '편집'과 '메뉴' 사이에 있는 <b>🌐 버튼</b>이나, 메뉴 맨 위의 <b>'Language / 言語'</b>에서 전환합니다. 초기값은 기기나 브라우저의 언어에 맞춰 정해집니다. 전환하면 앱이 다시 불러와지며, 저장한 프로젝트는 그대로 남습니다.</li>
+        <li><b>동시 발음 수</b>: 동시에 재생할 수 있는 소리의 수입니다. 오래된 기기에서 소리가 끊길 때는 수를 줄입니다.</li>
+        <li><b>무음 스위치가 켜져 있어도 소리 내기</b>: iPhone의 무음 스위치가 켜져 있어도 소리가 나도록 합니다.</li>
+        <li><b>화면 자동 꺼짐 방지</b>: 연주 중에 화면이 꺼지지 않도록 합니다.</li>
+        <li><b>모든 데이터 삭제</b>: 모든 프로젝트와 오디오를 삭제합니다. 되돌릴 수 없습니다.</li>
+      </ul>
+      <h3>관리자 모드(편집 잠금)</h3>
+      <p>PIN으로 편집을 잠글 수 있습니다. PIN을 잊어버렸을 때의 해제 방법도 여러 가지 마련되어 있습니다. 자세한 내용은 <a href="#ko-admin">다음의 “관리자 모드”</a>를 확인해 주세요.</p>
+    </div>
+    <div class="media">
+      <div class="cols">
+        <figure><div class="phone"><img src="img-ko/menu-display.webp" width="780" height="1688" alt="표시 설정 화면" loading="lazy"></div><p class="cap">표시</p></figure>
+        <figure><div class="phone"><img src="img-ko/menu-settings.webp" width="780" height="1688" alt="설정 화면" loading="lazy"></div><p class="cap">설정</p></figure>
+      </div>
+      <div class="cols" style="margin-top:26px"><figure><div class="phone"><img src="img-ko/menu-admin.webp" width="780" height="1688" alt="관리자 모드 설정 화면" loading="lazy"></div><p class="cap">관리자 모드(처음 설정)</p></figure></div>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="sec" id="ko-admin">
+    <div>
+      <span class="num">11</span>
+      <h2>관리자 모드와 PIN을 잊어버렸을 때</h2>
+      <p class="lead">PIN을 정하면 편집 등을 잠글 수 있습니다. 다른 사람에게 무대 조작을 맡길 때나 공연 중의 조작 실수를 막고 싶을 때 사용합니다.</p>
+      <h3>잠금 설정하기</h3>
+      <ol class="steps">
+        <li>메뉴의 <b>“관리자 모드”</b>를 엽니다.</li>
+        <li>4~8자리 <b>PIN</b>을 입력합니다. 확인을 위해 같은 번호를 한 번 더 입력합니다.</li>
+        <li><b>“PIN을 잊어버린 경우의 복구 방법”</b>에서 필요한 것을 설정합니다(선택). 화면이 길기 때문에 아래로 스크롤해 주세요.</li>
+        <li><b>“잠금 활성화”</b>를 누릅니다.</li>
+        <li>화면에 <b>복구 코드</b>가 나타납니다. 반드시 적어 두고 “메모했습니다”를 누릅니다.</li>
+        <li>메뉴의 <b>“지금 잠그기”</b>로 잠깁니다.</li>
+      </ol>
+      <p><b>잠금 중에 할 수 없는 것:</b> 편집, Spotify 검색, 새로 만들기, 다른 이름으로 저장, 프로젝트 이름 변경, 삭제, 파일에서 불러오기.<br><b>잠금 중에도 할 수 있는 것:</b> 연주, 볼륨 조작, 프로젝트 열기, 파일로 내보내기.</p>
+      <h3>해제하기</h3>
+      <p>메뉴의 “관리자 모드”에서 PIN을 입력하고 “해제”를 누릅니다.</p>
+      <h3>PIN을 잊어버렸을 때</h3>
+      <p>잠금 중인 “관리자 모드” 화면에서 <b>“PIN을 잊어버린 경우”</b>를 누릅니다. 설정해 둔 방법이 나열되므로, 그중 하나로 해제할 수 있습니다. 프로젝트는 삭제되지 않습니다.</p>
+      <div class="tscroll"><table>
+        <tr><th>방법</th><th>진행 방법</th><th>주의</th></tr>
+        <tr><td>비밀 질문</td><td>질문을 고르거나(또는 직접 작성하여) 답을 정해 둡니다. 답을 입력하면 해제됩니다. 히라가나·가타카나, 대소문자, 공백의 차이는 구분하지 않습니다.</td><td>5번 틀리면 10분간 답할 수 없습니다</td></tr>
+        <tr><td>비밀번호</td><td>4~32자의 비밀번호를 정합니다. 설정할 때는 확인을 위해 두 번 입력합니다.</td><td>5번 틀리면 10분간 답할 수 없습니다</td></tr>
+        <tr><td>패턴</td><td>3×3 점을 4개 이상 그려서 정합니다. 확인을 위해 두 번 입력합니다. 손가락으로 그려도, 순서대로 탭해도 됩니다.</td><td>5번 틀리면 10분간 답할 수 없습니다</td></tr>
+        <tr><td>생체 인증</td><td>기기의 지문·얼굴 인식(또는 화면 잠금)으로 본인 확인을 하여 해제합니다.</td><td>HTTPS로 연 페이지와 지원하는 기기가 필요합니다. 등록한 기기와 브라우저에서만 사용할 수 있습니다. claude.ai 위의 앱에서는 사용할 수 없습니다</td></tr>
+        <tr><td>복구 코드</td><td>PIN을 설정했을 때 한 번만 표시되는 “XXXXX-XXXXX” 형식의 코드입니다. 입력하면 해제됩니다.</td><td>종이 등에 적어 두세요. 다시 표시할 수는 없지만, 잠금을 해제한 상태라면 새로 발급할 수 있습니다</td></tr>
+        <tr><td>24시간 기다리기</td><td>어떤 방법도 쓸 수 없을 때의 마지막 수단입니다. “해제 신청”을 누르면 24시간 후에 해제할 수 있습니다.</td><td>신청 중에 PIN이 기억나서 입력하면 신청이 자동으로 취소됩니다</td></tr>
+      </table></div>
+      <p>해제한 뒤에는 필요하면 새 PIN을 설정해 주세요.</p>
+      <h3>나중에 복구 방법을 설정·변경하기</h3>
+      <p>잠금을 해제한 상태에서 메뉴의 “관리자 모드”를 엽니다. “비밀 질문”, “비밀번호”, “패턴”, “생체 인증”, “복구 코드 새로 발급”에서 설정·변경·삭제를 할 수 있습니다.</p>
+      <div class="warn">이 관리자 모드는 브라우저 안에서만 동작하는 간이 잠금입니다. 실수로 조작하는 것을 막기 위한 것이며, 다른 사람으로부터 강력하게 보호하는 장치는 아닙니다. PIN은 생일 등 추측하기 쉬운 번호를 피하고, 비밀 질문의 답도 다른 사람이 모르는 것으로 정해 주세요.</div>
+    </div>
+    <div class="media">
+      <div class="cols">
+        <figure><div class="phone"><img src="img-ko/admin-setup.webp" width="780" height="1688" alt="관리자 모드의 처음 설정 화면" loading="lazy"></div><p class="cap">PIN(확인용으로 한 번 더 입력)</p></figure>
+        <figure><div class="phone"><img src="img-ko/admin-setup-pw.webp" width="780" height="1688" alt="비밀번호 설정란" loading="lazy"></div><p class="cap">비밀번호</p></figure>
+        <figure><div class="phone"><img src="img-ko/admin-setup-pat.webp" width="780" height="1688" alt="3×3 패턴 설정란" loading="lazy"></div><p class="cap">3×3 패턴</p></figure>
+        <figure><div class="phone"><img src="img-ko/admin-code.webp" width="780" height="1688" alt="복구 코드 표시" loading="lazy"></div><p class="cap">복구 코드는 한 번만 표시됩니다</p></figure>
+        <figure><div class="phone"><img src="img-ko/admin-unlocked.webp" width="780" height="1688" alt="해제 중인 관리자 모드" loading="lazy"></div><p class="cap">해제 중인 화면</p></figure>
+        <figure><div class="phone"><img src="img-ko/admin-forgot.webp" width="780" height="1688" alt="PIN을 잊어버린 경우의 화면" loading="lazy"></div><p class="cap">PIN을 잊어버린 경우</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec full" id="ko-mobile">
+    <div>
+      <span class="num">12</span>
+      <h2>iPhone·오프라인에서 사용하는 요령</h2>
+      <ol class="steps">
+        <li><b>처음 탭할 때 소리를 사용할 수 있게 됩니다.</b> 소리가 나지 않으면 한 번 더 탭해 주세요.</li>
+        <li><b>무음 스위치</b>가 켜져 있으면 소리가 나지 않을 수 있습니다. 메뉴의 “설정” → “무음 스위치가 켜져 있어도 소리 내기”를 켜 주세요.</li>
+        <li><b>홈 화면에 추가</b>하면 앱처럼 전체 화면으로 사용할 수 있습니다. iPhone은 Safari의 공유 버튼에서 “홈 화면에 추가”를 누릅니다. Android는 브라우저 메뉴에서 “앱 설치” 또는 “홈 화면에 추가”를 누릅니다.</li>
+        <li><b>오프라인</b>: GitHub 공개 버전은 한 번 열어 두면 신호가 없어도 열어서 재생할 수 있습니다.</li>
+        <li><b>긴 오디오</b>는 메모리를 많이 사용합니다. 몇 분 이내의 파일을 권장합니다.</li>
+      </ol>
+      <div class="warn">iPhone의 Safari는 오랫동안 그 페이지를 열지 않으면 저장한 데이터를 지우는 경우가 있습니다. 중요한 프로젝트는 정기적으로 “파일로 내보내기”로 백업해 주세요.</div>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="sec full" id="ko-keys">
+    <div>
+      <span class="num">13</span>
+      <h2>키보드로 조작하기</h2>
+      <p class="lead">컴퓨터에서는 키보드로도 패드를 재생할 수 있습니다. 표시 중인 뱅크의 12개 패드가 키에 지정되어 있습니다.</p>
+      <div class="tscroll"><table>
+        <tr><th>패드</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
+        <tr><td>음악</td><td><kbd>1</kbd></td><td><kbd>2</kbd></td><td><kbd>3</kbd></td><td><kbd>4</kbd></td><td><kbd>Q</kbd></td><td><kbd>W</kbd></td><td><kbd>E</kbd></td><td><kbd>R</kbd></td><td><kbd>A</kbd></td><td><kbd>S</kbd></td><td><kbd>D</kbd></td><td><kbd>F</kbd></td></tr>
+        <tr><td>효과음</td><td><kbd>7</kbd></td><td><kbd>8</kbd></td><td><kbd>9</kbd></td><td><kbd>0</kbd></td><td><kbd>U</kbd></td><td><kbd>I</kbd></td><td><kbd>O</kbd></td><td><kbd>P</kbd></td><td><kbd>J</kbd></td><td><kbd>K</kbd></td><td><kbd>L</kbd></td><td><kbd>;</kbd></td></tr>
+      </table></div>
+      <p><kbd>Esc</kbd> 키로 모든 소리를 멈춥니다.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec full" id="ko-faq">
+    <div>
+      <span class="num">14</span>
+      <h2>자주 묻는 질문</h2>
+      <details><summary>PIN을 잊어버렸어요</summary><p>잠금 중인 “관리자 모드” 화면에서 “PIN을 잊어버린 경우”를 눌러 주세요. 비밀 질문·비밀번호·패턴·생체 인증·복구 코드 중 설정해 둔 것을 사용할 수 있습니다. 어느 것도 없을 때는 24시간 기다리는 방법으로 해제할 수 있습니다. 프로젝트는 삭제되지 않습니다. 자세한 내용은 <a href="#ko-admin">관리자 모드</a>를 확인해 주세요.</p></details>
+      <details><summary>소리가 나지 않아요</summary><p>먼저 화면을 한 번 탭하고, 다시 패드를 눌러 보세요. 그래도 소리가 나지 않으면 “소리 OFF”로 되어 있지 않은지, 마스터나 볼륨 슬라이더가 0으로 되어 있지 않은지, 기기의 볼륨이 낮춰져 있지 않은지 확인해 주세요. iPhone은 무음 스위치와 설정의 “무음 스위치가 켜져 있어도 소리 내기”도 확인해 주세요.</p></details>
+      <details><summary>브라우저를 닫으면 패드의 내용이 사라지나요?</summary><p>사라지지 않습니다. 자동으로 저장되어 있어서 다음에 열 때도 남아 있습니다. 다만 비공개 브라우징을 사용한 경우나 브라우저 데이터를 지운 경우에는 사라집니다.</p></details>
+      <details><summary>다른 스마트폰이나 컴퓨터에서도 같은 패드를 사용하고 싶어요</summary><p>메뉴의 “파일로 내보내기”로 파일을 만들고, 다른 기기에서 “파일에서 불러오기”를 사용해 주세요. 소리도 함께 옮길 수 있습니다.</p></details>
+      <details><summary>어떤 오디오 파일을 사용할 수 있나요?</summary><p>사용 중인 브라우저에서 재생할 수 있는 오디오 파일(MP3, WAV, M4A 등)을 사용할 수 있습니다. 파일 하나당 25MB까지입니다.</p></details>
+      <details><summary>Spotify 곡에 페이드나 루프를 적용할 수 있나요?</summary><p>적용할 수 없습니다. Spotify의 소리는 Spotify 쪽에서 재생되기 때문에 이 앱에서는 가공할 수 없습니다. 페이드나 루프가 필요한 곡은 가지고 계신 오디오 파일을 패드에 넣어 주세요.</p></details>
+      <details><summary>실수로 패드를 지워 버렸어요</summary><p>되돌리는 기능은 없습니다. 중요한 프로젝트는 미리 “다른 이름으로 저장”이나 “파일로 내보내기”로 백업해 두면 안심할 수 있습니다.</p></details>
+      <details><summary>공연 중에 조작 실수를 하고 싶지 않아요</summary><p>“편집”을 꺼 두면 탭해서 재생하기만 할 수 있습니다. 여기에 슬라이더의 “모두 잠금”이나 “관리자 모드”의 편집 잠금을 사용하면 더 안심할 수 있습니다.</p></details>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a class="appLink" href="https://claude.ai/artifact/2AewRccbhyU58P1rbtovsU">Play on Sound 열기</a>　/　<a href="#ko-top">페이지 맨 위로</a></p>
+    <p>Play on Sound 사용 가이드</p>
+  </div>
+</footer>
+
+
+
+
+</div>
 <script>
 (function () {
-  /* when this guide sits in a "guide/" folder next to the app (GitHub), link to ../ ; otherwise the app link above is used */
+  var LS = ['ja', 'en', 'zh', 'ko'], pages = {}, cur = 'ja';
+  LS.forEach(function (l) { pages[l] = document.querySelector('.langpage[data-lang="' + l + '"]'); });
+  function pick() {
+    var saved = ''; try { saved = localStorage.getItem('guide-lang') || localStorage.getItem('pad-eight-lang') || ''; } catch (e) { /* ignore */ }
+    if (LS.indexOf(saved) >= 0) return saved;
+    var n = String((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
+    return /^ja/.test(n) ? 'ja' : /^zh/.test(n) ? 'zh' : /^ko/.test(n) ? 'ko' : 'en';
+  }
+  var ids = ['start', 'assign', 'play', 'modes', 'mixer', 'lock', 'pad', 'spotify', 'project', 'prefs', 'admin', 'mobile', 'keys', 'faq'];
+  function setCur(id) {
+    var k = id.replace(/^[a-z]{2}-/, '');
+    ids.forEach(function (x) {
+      var a = document.querySelector('#' + cur + '-toc a[href="#' + cur + '-' + x + '"]'); if (!a) return;
+      if (x === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      if (x === k) { var t = document.getElementById(cur + '-toc'); try { t.scrollTo({ left: a.offsetLeft - 60, behavior: 'smooth' }); } catch (e) { /* ignore */ } }
+    });
+  }
+  function show(l, save) {
+    cur = l;
+    LS.forEach(function (x) { pages[x].hidden = x !== l; });
+    document.documentElement.lang = l === 'zh' ? 'zh-CN' : l;
+    document.title = pages[l].getAttribute('data-title') || document.title;
+    Array.prototype.forEach.call(document.querySelectorAll('select[data-langsel]'), function (s) { s.value = l; });
+    if (save) { try { localStorage.setItem('guide-lang', l); } catch (e) { /* ignore */ } try { window.scrollTo(0, 0); } catch (e) { /* ignore */ } }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('select[data-langsel]'), function (s) {
+    s.addEventListener('change', function () { show(s.value, true); });
+  });
+  show(pick(), false);
   try {
     if (/\/guide(\/|\/index\.html)?$/.test(location.pathname)) {
-      var links = document.querySelectorAll('.appLink');
-      for (var i = 0; i < links.length; i++) links[i].setAttribute('href', '../');
+      Array.prototype.forEach.call(document.querySelectorAll('.appLink'), function (a) { a.setAttribute('href', '../'); });
     }
   } catch (e) { /* ignore */ }
-
-  /* highlight the current section in the top bar */
-  var ids = ['start', 'assign', 'play', 'modes', 'mixer', 'lock', 'pad', 'spotify', 'project', 'prefs', 'admin', 'mobile', 'keys', 'faq'];
-  var links = {};
-  ids.forEach(function (id) { links[id] = document.querySelector('#toc a[href="#' + id + '"]'); });
-  function setCur(id) {
-    ids.forEach(function (k) { if (links[k]) { if (k === id) links[k].setAttribute('aria-current', 'true'); else links[k].removeAttribute('aria-current'); } });
-    var a = links[id];
-    if (a && a.scrollIntoView) { var t = document.getElementById('toc'); try { t.scrollTo({ left: a.offsetLeft - 60, behavior: 'smooth' }); } catch (e) { /* ignore */ } }
-  }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) setCur(e.target.id); });
+      es.forEach(function (e) { if (e.isIntersecting && e.target.closest('.langpage') === pages[cur]) setCur(e.target.id); });
     }, { rootMargin: '-30% 0px -60% 0px' });
-    ids.forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
-
-    /* play the demo videos only while they are on screen */
+    LS.forEach(function (l) { ids.forEach(function (id) { var el = document.getElementById(l + '-' + id); if (el) io.observe(el); }); });
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduce) {
       var vio = new IntersectionObserver(function (es) {
