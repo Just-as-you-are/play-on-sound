@@ -1985,7 +1985,7 @@ a.mrow { text-decoration: none; }
   }
   /* a menu row that opens another page in a new tab */
   var GUIDE_ARTIFACT = 'https://claude.ai/artifact/CCj2YtLww6TPaezX5qggwy';
-  function guideUrl() { return (window.claude && window.claude.use) ? GUIDE_ARTIFACT : 'guide/' + (LANG === 'ja' ? '' : LANG + '.html'); }
+  function guideUrl() { return (window.claude && window.claude.use) ? GUIDE_ARTIFACT : 'guide/'; }
   function linkRow(g, label, sub, href) {
     var a = mk('a', 'mrow');
     a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
